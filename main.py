@@ -35,4 +35,4 @@ def main(page: ft.Page):
     )
 
 
-app = ft.app(main, view=ft.WEB_BROWSER, assets_dir="assets",export_asgi_app=True)
+app = ft.app(main, view=ft.WEB_BROWSER, assets_dir="assets",port=8020)
