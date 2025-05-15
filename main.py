@@ -10,4 +10,4 @@ def main(page: ft.Page):
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 8550))
-    ft.app(target=main, view=ft.WEB_BROWSER, port=port, address="0.0.0.0")
+    ft.app(target=main, view=ft.WEB_BROWSER, port=port, host="0.0.0.0")
