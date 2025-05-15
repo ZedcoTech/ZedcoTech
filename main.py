@@ -6,12 +6,7 @@ def main(page: ft.Page):
     page.title = "QuQomp"
     page.bgcolor = ft.Colors.TRANSPARENT
     page.padding = 0
-    page.decoration = ft.BoxDecoration(
-        image=ft.DecorationImage(
-            src="images/bk.jpg",
-            fit=ft.ImageFit.COVER
-        )
-    )
+
     data = page.route
     def route_change(e: ft.RouteChangeEvent):
         global data
