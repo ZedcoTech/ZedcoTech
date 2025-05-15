@@ -9,5 +9,5 @@ def main(page: ft.Page):
     page.add(welcome_text)
 
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 8550))
-    ft.app(target=main, view=ft.WEB_BROWSER, port=port, address="0.0.0.0")
+    port = 8580
+    ft.app(target=main, view=ft.WEB_BROWSER, port=port, host="0.0.0.0")
