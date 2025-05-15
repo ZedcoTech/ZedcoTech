@@ -4,7 +4,7 @@ def main(page: ft.Page):
     page.window.width = 380
     page.window.height = 700
     page.title = "QuQomp"
-    page.bgcolor = ft.Colors.TRANSPARENT
+    page.bgcolor = ft.Colors.BLACK
     page.padding = 0
 
     data = page.route
