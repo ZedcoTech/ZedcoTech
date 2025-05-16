@@ -37,12 +37,12 @@ def main(page: ft.Page):
     row.spacing = 0
 
     Study_title = ft.Container(content=ft.Text(
-        value="زمان مطالعه",size=w*0.025,weight=ft.FontWeight.BOLD
+        value="زمان مطالعه",size=30,weight=ft.FontWeight.BOLD
         ))
     Study_title.alignment = ft.alignment.center
 
     Study_time = ft.Container(content=ft.Text(
-        value="00:00:00",size=w*0.025,weight=ft.FontWeight.BOLD
+        value="00:00:00",size=25,weight=ft.FontWeight.BOLD
         ))
     Study_time.alignment = ft.alignment.center
 
@@ -50,7 +50,7 @@ def main(page: ft.Page):
         text="شروع مطالعه",
         bgcolor=ft.Colors.BLUE_900,
         color=ft.Colors.WHITE,
-        width=w/10,height=h/18,
+        width=120,height=40,
         style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(10))
         ))
     Button_time.alignment = ft.alignment.center
@@ -63,7 +63,7 @@ def main(page: ft.Page):
                 Study_title,
                 ft.Container(height=20),
                 Study_time,
-                ft.Container(height=50),
+                ft.Container(height=40),
                 Button_time
 
             ],spacing=0
