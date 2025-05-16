@@ -15,9 +15,9 @@ def main(page: ft.Page):
         bgcolor=ft.Colors.TRANSPARENT,
         height=h/12,
         destinations=[
-            ft.NavigationBarDestination(icon=ft.Icons.HOME, label="Home"),
-            ft.NavigationBarDestination(icon=ft.Icons.QUESTION_ANSWER_OUTLINED, label="Questions"),
-            ft.NavigationBarDestination(icon=ft.Icons.SETTINGS,label="Settings"),
+            ft.NavigationBarDestination(icon=ft.Icons.HOME, label="خانه"),
+            ft.NavigationBarDestination(icon=ft.Icons.QUESTION_ANSWER_OUTLINED, label="سوالات"),
+            ft.NavigationBarDestination(icon=ft.Icons.SETTINGS,label="تنظیمات"),
         ]
     )
 
@@ -30,18 +30,46 @@ def main(page: ft.Page):
 
     name = data.split("/")[1]
     row = ft.Row(controls=[ft.Container(width=15),
-                           ft.CircleAvatar(width=50,height=50),
+                           ft.CircleAvatar(width=50,height=50,background_image_src="prof.png"),
                            ft.Container(width=10),
                            ft.Text(value=name)
                            ])
     row.spacing = 0
-    page.add(
-        ft.Column(
+
+    Study_title = ft.Container(content=ft.Text(
+        value="زمان مطالعه",size=w*0.025,weight=ft.FontWeight.BOLD
+        ))
+    Study_title.alignment = ft.alignment.center
+
+    Study_time = ft.Container(content=ft.Text(
+        value="00:00:00",size=w*0.025,weight=ft.FontWeight.BOLD
+        ))
+    Study_time.alignment = ft.alignment.center
+
+    Button_time = ft.Container(content=ft.FilledButton(
+        text="شروع مطالعه",
+        bgcolor=ft.Colors.BLUE_900,
+        color=ft.Colors.WHITE,
+        width=w/10,height=h/18,
+        style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(10))
+        ))
+    Button_time.alignment = ft.alignment.center
+
+    main_page = ft.Column(
             controls=[
                 ft.Container(height=15),
-                row
+                row,
+                ft.Container(height=20),
+                Study_title,
+                ft.Container(height=20),
+                Study_time,
+                ft.Container(height=50),
+                Button_time
+
             ],spacing=0
         )
+    page.add(
+        main_page
     )
 
 
