@@ -7,7 +7,7 @@ def main(page: ft.Page):
     page.bgcolor = ft.Colors.TRANSPARENT
     page.padding = 0
     page.decoration = ft.BoxDecoration(
-        image=ft.DecorationImage(src="bk.png")
+        image=ft.DecorationImage(src="bk.png",fit=ft.ImageFit.COVER)
     )
     data = page.route
     def route_change(e: ft.RouteChangeEvent):
