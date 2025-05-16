@@ -9,6 +9,19 @@ def main(page: ft.Page):
     page.decoration = ft.BoxDecoration(
         image=ft.DecorationImage(src="bk.png",fit=ft.ImageFit.COVER)
     )
+    w = page.width
+    h = page.height
+    page.navigation_bar = ft.NavigationBar(
+        bgcolor=ft.Colors.TRANSPARENT,
+        height=h/12,
+        destinations=[
+            ft.NavigationBarDestination(icon=ft.Icons.HOME, label="Home"),
+            ft.NavigationBarDestination(icon=ft.Icons.QUESTION_ANSWER_OUTLINED, label="Questions"),
+            ft.NavigationBarDestination(icon=ft.Icons.SETTINGS,label="Settings"),
+        ]
+    )
+
+
     data = page.route
     def route_change(e: ft.RouteChangeEvent):
         global data
@@ -32,4 +45,4 @@ def main(page: ft.Page):
     )
 
 
-app = ft.app(main, view=ft.WEB_BROWSER, assets_dir="assets",port=8020)
+app = ft.app(main, view=ft.FLET_APP_WEB, assets_dir="assets",port=8020)
