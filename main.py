@@ -4,9 +4,11 @@ def main(page: ft.Page):
     page.window.width = 380
     page.window.height = 700
     page.title = "QuQomp"
-    page.bgcolor = ft.Colors.BLACK
+    page.bgcolor = ft.Colors.TRANSPARENT
     page.padding = 0
-
+    page.decoration = ft.BoxDecoration(
+        image=ft.DecorationImage(src="bk.png")
+    )
     data = page.route
     def route_change(e: ft.RouteChangeEvent):
         global data
