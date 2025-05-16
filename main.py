@@ -73,4 +73,4 @@ def main(page: ft.Page):
     )
 
 
-app = ft.app(main, view=ft.FLET_APP_WEB, assets_dir="assets",port=8020)
+ft.app(target=main,view=ft.AppView.WEB_BROWSER,assets_dir="assets")
