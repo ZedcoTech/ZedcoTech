@@ -14,7 +14,7 @@ class SampleRod(ft.BarChartRod):
 
     def before_update(self):
         self.to_y = self.y
-        self.color =ft.Colors.WHITE
+        self.color = ft.Colors.BLACK if self.hovered else ft.Colors.WHITE
         super().before_update()
 
 
@@ -118,7 +118,7 @@ def main(page: ft.Page):
             ),
             ft.BarChartGroup(
                 x=6,
-                bar_rods=[SampleRod(6)],
+                bar_rods=[SampleRod(24)],
             ),
         ],
         bottom_axis=ft.ChartAxis(
