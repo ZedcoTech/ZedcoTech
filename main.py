@@ -14,12 +14,7 @@ class SampleRod(ft.BarChartRod):
 
     def before_update(self):
         self.to_y = self.y + 0.5 if self.hovered else self.y
-        self.color = ft.Colors.CYAN_600 if self.hovered else ft.Colors.WHITE
-        self.border_side = (
-            ft.BorderSide(width=1, color=ft.Colors.GREEN_400)
-            if self.hovered
-            else ft.BorderSide(width=0, color=ft.Colors.WHITE)
-        )
+        self.color =ft.Colors.WHITE
         super().before_update()
 
 
@@ -154,7 +149,7 @@ def main(page: ft.Page):
                 Button_time,
                 ft.Container(height=h/15),
                 ft.Container(
-                    chart, bgcolor=ft.Colors.BLACK45, padding=5, border_radius=10 , width=300,height=250
+                    chart, bgcolor=ft.Colors.BLACK45, padding=5, border_radius=10 , width=350,height=250
                 )
 
             ],spacing=0,horizontal_alignment=ft.CrossAxisAlignment.CENTER
@@ -164,4 +159,4 @@ def main(page: ft.Page):
     )
 
 
-app = ft.app(main, view=ft.WEB_BROWSER, assets_dir="assets",port=8020)
+app = ft.app(main, view=ft.FLET_APP, assets_dir="assets",port=8020)
