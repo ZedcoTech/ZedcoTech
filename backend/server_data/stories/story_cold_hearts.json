@@ -1,0 +1,262 @@
+{
+  "meta": {
+    "id": "story_cold_hearts",
+    "title": "قلب‌های سرد",
+    "subtitle": "عاشقانه • دکترها و راز قدیمی",
+    "description": "مینا، پزشک جوان و سردخوی شهر، مجبور می‌شود با آرش، همکار سابق و عشق ازدست‌رفته‌اش، شیفت شب بخش اورژانس را مشترک کار کند. خاطره‌های قدیمی و راز یک شب بارانی، دیگر اجازه نمی‌دهد به رابطه‌شان «سرد» بگویند.",
+    "author": "شهرزاد",
+    "genreId": "romance",
+    "rating": 4.7,
+    "isFeatured": true,
+    "published": true,
+    "coverUrl": "",
+    "chapters": [
+      {
+        "id": "ch1",
+        "title": "فصل اول: اولین شیفت مشترک",
+        "description": "بعد از سه سال سکوت، مینا و آرش پشت در اورژانس به هم می‌رسند.",
+        "unlockCost": 0,
+        "startNodeId": "story_cold_hearts_a0"
+      },
+      {
+        "id": "ch2",
+        "title": "فصل دوم: صدای ضبط‌شده",
+        "description": "یک نوار قدیمی در اتاق پزشکان، کل حقیقت را لو می‌دهد.",
+        "unlockCost": 10,
+        "startNodeId": "story_cold_hearts_b0"
+      },
+      {
+        "id": "ch3",
+        "title": "فصل سوم: شب بارانی",
+        "description": "مینا بالاخره حرف آن شب را می‌شنود.",
+        "unlockCost": 15,
+        "startNodeId": "story_cold_hearts_c0"
+      }
+    ],
+    "createdAt": "2026-11-26T22:30:48.077604"
+  },
+  "settings": {
+    "charLimits": {
+      "right": 190,
+      "left": 190,
+      "center": 280
+    }
+  },
+  "audio": {
+    "filename": "",
+    "startSec": 0,
+    "endSec": 15
+  },
+  "nodes": [
+    {
+      "id": "story_cold_hearts_a0",
+      "type": "normal",
+      "x": 2450,
+      "y": 2300,
+      "positionMode": "right",
+      "speakerName": "مینا",
+      "characterPath": "",
+      "charBgPath": "",
+      "sceneBgPath": "",
+      "text": "آرش؟ تو... چرا شیفت من رو گرفتی؟",
+      "nextNodeId": "story_cold_hearts_a1",
+      "choices": []
+    },
+    {
+      "id": "story_cold_hearts_a1",
+      "type": "normal",
+      "x": 2100,
+      "y": 2300,
+      "positionMode": "left",
+      "speakerName": "آرش",
+      "characterPath": "",
+      "charBgPath": "",
+      "sceneBgPath": "",
+      "text": "مسئول شیفت گفت فقط من می‌تونم بلند شب رو بپوشونم. تصادفی بود، قسم می‌خورم.",
+      "nextNodeId": "story_cold_hearts_a2",
+      "choices": []
+    },
+    {
+      "id": "story_cold_hearts_a2",
+      "type": "normal",
+      "x": 1750,
+      "y": 2300,
+      "positionMode": "right",
+      "speakerName": "مینا",
+      "characterPath": "",
+      "charBgPath": "",
+      "sceneBgPath": "",
+      "text": "تصادفی؟ سه ساله بهت حرفی نمی‌زنم و حالا باید تا صبح پیشم باشی؟",
+      "nextNodeId": "story_cold_hearts_a3",
+      "choices": []
+    },
+    {
+      "id": "story_cold_hearts_a3",
+      "type": "normal",
+      "x": 1400,
+      "y": 2300,
+      "positionMode": "left",
+      "speakerName": "آرش",
+      "characterPath": "",
+      "charBgPath": "",
+      "sceneBgPath": "",
+      "text": "خب... شاید این شبه مجالی باشه برای اون حرفی که اون شب بارونی نگفتم.",
+      "nextNodeId": "story_cold_hearts_a4",
+      "choices": []
+    },
+    {
+      "id": "story_cold_hearts_a4",
+      "type": "normal",
+      "x": 1050,
+      "y": 2300,
+      "positionMode": "right",
+      "speakerName": "مینا",
+      "characterPath": "",
+      "charBgPath": "",
+      "sceneBgPath": "",
+      "text": "اول بیمارها. بعد... شاید حرفت رو شنیدم.",
+      "nextNodeId": "story_cold_hearts_b0",
+      "choices": []
+    },
+    {
+      "id": "story_cold_hearts_b0",
+      "type": "normal",
+      "x": 1550,
+      "y": 2300,
+      "positionMode": "right",
+      "speakerName": "مینا",
+      "characterPath": "",
+      "charBgPath": "",
+      "sceneBgPath": "",
+      "text": "این نوار... صدای خودمه! مال آخرین شب دانشگاه.",
+      "nextNodeId": "story_cold_hearts_b1",
+      "choices": []
+    },
+    {
+      "id": "story_cold_hearts_b1",
+      "type": "normal",
+      "x": 1200,
+      "y": 2300,
+      "positionMode": "left",
+      "speakerName": "آرش",
+      "characterPath": "",
+      "charBgPath": "",
+      "sceneBgPath": "",
+      "text": "پس همه این سالا فکر می‌کردی من پیغامت رو نشنیدم؟",
+      "nextNodeId": "story_cold_hearts_b2",
+      "choices": []
+    },
+    {
+      "id": "story_cold_hearts_b2",
+      "type": "normal",
+      "x": 850,
+      "y": 2300,
+      "positionMode": "right",
+      "speakerName": "مینا",
+      "characterPath": "",
+      "charBgPath": "",
+      "sceneBgPath": "",
+      "text": "یعنی... تو شنیدیش؟ و همچنان ساکت موندی؟",
+      "nextNodeId": "story_cold_hearts_b3",
+      "choices": []
+    },
+    {
+      "id": "story_cold_hearts_b3",
+      "type": "normal",
+      "x": 500,
+      "y": 2300,
+      "positionMode": "left",
+      "speakerName": "آرش",
+      "characterPath": "",
+      "charBgPath": "",
+      "sceneBgPath": "",
+      "text": "ساکتم! چون از رئیس بخش شنیدم که نوار رو مخفی کردن، نه از تو!",
+      "nextNodeId": "story_cold_hearts_b4",
+      "choices": []
+    },
+    {
+      "id": "story_cold_hearts_b4",
+      "type": "normal",
+      "x": 150,
+      "y": 2300,
+      "positionMode": "right",
+      "speakerName": "مینا",
+      "characterPath": "",
+      "charBgPath": "",
+      "sceneBgPath": "",
+      "text": "پس بیا اینجا تمومش کنیم. همه چیز رو، از اول.",
+      "nextNodeId": "story_cold_hearts_c0",
+      "choices": []
+    },
+    {
+      "id": "story_cold_hearts_c0",
+      "type": "normal",
+      "x": 650,
+      "y": 2300,
+      "positionMode": "left",
+      "speakerName": "آرش",
+      "characterPath": "",
+      "charBgPath": "",
+      "sceneBgPath": "",
+      "text": "اون شب بارونی گفتم که از اول روز اول پشتت رو دیدم... و نتونستم بگم.",
+      "nextNodeId": "story_cold_hearts_c1",
+      "choices": []
+    },
+    {
+      "id": "story_cold_hearts_c1",
+      "type": "normal",
+      "x": 300,
+      "y": 2300,
+      "positionMode": "right",
+      "speakerName": "مینا",
+      "characterPath": "",
+      "charBgPath": "",
+      "sceneBgPath": "",
+      "text": "سه سال انتظار برای یه جمله؟ تو واقعاً سردترین آدم شهر هستی، آرش.",
+      "nextNodeId": "story_cold_hearts_c2",
+      "choices": []
+    },
+    {
+      "id": "story_cold_hearts_c2",
+      "type": "normal",
+      "x": -50,
+      "y": 2300,
+      "positionMode": "left",
+      "speakerName": "آرش",
+      "characterPath": "",
+      "charBgPath": "",
+      "sceneBgPath": "",
+      "text": "پس از امشب دیگه سرد نیستم. اورژانس رو ببند، بریم خونه.",
+      "nextNodeId": "story_cold_hearts_c3",
+      "choices": []
+    },
+    {
+      "id": "story_cold_hearts_c3",
+      "type": "normal",
+      "x": -400,
+      "y": 2300,
+      "positionMode": "right",
+      "speakerName": "مینا",
+      "characterPath": "",
+      "charBgPath": "",
+      "sceneBgPath": "",
+      "text": "حالا دیگه حرف زدن آسون شده، نه؟",
+      "nextNodeId": "story_cold_hearts_c4",
+      "choices": []
+    },
+    {
+      "id": "story_cold_hearts_c4",
+      "type": "normal",
+      "x": -750,
+      "y": 2300,
+      "positionMode": "right",
+      "speakerName": "مینا",
+      "characterPath": "",
+      "charBgPath": "",
+      "sceneBgPath": "",
+      "text": "قول بده دیگه هیچ پیغامی رو نجات ندی روی نوار...",
+      "nextNodeId": "node_end",
+      "choices": []
+    }
+  ]
+}

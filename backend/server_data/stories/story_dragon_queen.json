@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "id": "story_dragon_queen",
+    "title": "ملکه اژدها",
+    "subtitle": "فانتزی • تخم اژدهای ملکه",
+    "description": "آرزو، دختر زغال‌فروش، در سال امتحان اژدهایان به‌طور تصادفی تخمِ اژدهای ملکه را از چنگ شکارچیان نجات می‌دهد و از آن لحظه، زندگی‌اش گره می‌خورد به سرنوشت یک پادشاهی.",
+    "author": "شهرزاد",
+    "genreId": "fantasy",
+    "rating": 4.7,
+    "isFeatured": false,
+    "published": true,
+    "coverUrl": "",
+    "chapters": [
+      {
+        "id": "ch1",
+        "title": "فصل اول: تخمِ در حال شکفتن",
+        "description": "در جنگل سوخته، آرزو و شاگرد شکارچی، کاوه، هر دو به یک تخم می‌رسند.",
+        "unlockCost": 0,
+        "startNodeId": "story_dragon_queen_a0"
+      },
+      {
+        "id": "ch2",
+        "title": "فصل دوم: مامای اژدها",
+        "description": "آرزو و کاوه باید تخم را پیش ملکه بازگردانند — یا پیش امپراتور بفروشند.",
+        "unlockCost": 12,
+        "startNodeId": "story_dragon_queen_b0"
+      }
+    ],
+    "createdAt": "2026-11-26T22:30:48.078653"
+  },
+  "settings": {
+    "charLimits": {
+      "right": 190,
+      "left": 190,
+      "center": 280
+    }
+  },
+  "audio": {
+    "filename": "",
+    "startSec": 0,
+    "endSec": 15
+  },
+  "nodes": [
+    {
+      "id": "story_dragon_queen_a0",
+      "type": "normal",
+      "x": 2450,
+      "y": 2300,
+      "positionMode": "right",
+      "speakerName": "آرزو",
+      "characterPath": "",
+      "charBgPath": "",
+      "sceneBgPath": "",
+      "text": "کاوه! دست نگه‌دار... این تخم داره می‌شکافته!",
+      "nextNodeId": "story_dragon_queen_a1",
+      "choices": []
+    },
+    {
+      "id": "story_dragon_queen_a1",
+      "type": "normal",
+      "x": 2100,
+      "y": 2300,
+      "positionMode": "left",
+      "speakerName": "کاوه",
+      "characterPath": "",
+      "charBgPath": "",
+      "sceneBgPath": "",
+      "text": "آفرین! من هفت ماه دنبالشم تا جایزه شکارچی‌ها رو بگیرم.",
+      "nextNodeId": "story_dragon_queen_a2",
+      "choices": []
+    },
+    {
+      "id": "story_dragon_queen_a2",
+      "type": "normal",
+      "x": 1750,
+      "y": 2300,
+      "positionMode": "right",
+      "speakerName": "آرزو",
+      "characterPath": "",
+      "charBgPath": "",
+      "sceneBgPath": "",
+      "text": "جایزه؟ اون توش یه بچه‌ست، نه طلا.",
+      "nextNodeId": "story_dragon_queen_a3",
+      "choices": []
+    },
+    {
+      "id": "story_dragon_queen_a3",
+      "type": "normal",
+      "x": 1400,
+      "y": 2300,
+      "positionMode": "left",
+      "speakerName": "کاوه",
+      "characterPath": "",
+      "charBgPath": "",
+      "sceneBgPath": "",
+      "text": "چشمش... داشت به من نگاه می‌کرد. تو می‌دونستین اونا همین‌قدر... انسانین؟",
+      "nextNodeId": "story_dragon_queen_a4",
+      "choices": []
+    },
+    {
+      "id": "story_dragon_queen_a4",
+      "type": "normal",
+      "x": 1050,
+      "y": 2300,
+      "positionMode": "right",
+      "speakerName": "آرزو",
+      "characterPath": "",
+      "charBgPath": "",
+      "sceneBgPath": "",
+      "text": "حالا که می‌دونی، کنارم وایسا. مامای اژدها شدی، شکارچی!",
+      "nextNodeId": "story_dragon_queen_b0",
+      "choices": []
+    },
+    {
+      "id": "story_dragon_queen_b0",
+      "type": "normal",
+      "x": 1550,
+      "y": 2300,
+      "positionMode": "right",
+      "speakerName": "آرزو",
+      "characterPath": "",
+      "charBgPath": "",
+      "sceneBgPath": "",
+      "text": "ملکه توی دژ آواز می‌خونه... فکر کنم بچه‌ش رو صدا می‌زنه.",
+      "nextNodeId": "story_dragon_queen_b1",
+      "choices": []
+    },
+    {
+      "id": "story_dragon_queen_b1",
+      "type": "normal",
+      "x": 1200,
+      "y": 2300,
+      "positionMode": "left",
+      "speakerName": "کاوه",
+      "characterPath": "",
+      "charBgPath": "",
+      "sceneBgPath": "",
+      "text": "اگر ببریمش پیش امپراتور، تا آخر عمر پولداریم. اگر ببریمش پیش ملکه... شاید اعدامیم.",
+      "nextNodeId": "story_dragon_queen_b2",
+      "choices": []
+    },
+    {
+      "id": "story_dragon_queen_b2",
+      "type": "normal",
+      "x": 850,
+      "y": 2300,
+      "positionMode": "right",
+      "speakerName": "آرزو",
+      "characterPath": "",
+      "charBgPath": "",
+      "sceneBgPath": "",
+      "text": "کاوه، اون فقط مادرشه. ما بچه رو نمی‌فروشیم.",
+      "nextNodeId": "story_dragon_queen_b3",
+      "choices": []
+    },
+    {
+      "id": "story_dragon_queen_b3",
+      "type": "normal",
+      "x": 500,
+      "y": 2300,
+      "positionMode": "left",
+      "speakerName": "کاوه",
+      "characterPath": "",
+      "charBgPath": "",
+      "sceneBgPath": "",
+      "text": "باشه... ولی قول بده اگه ملکه آتیش گرفت، جلو من بایستی!",
+      "nextNodeId": "story_dragon_queen_b4",
+      "choices": []
+    },
+    {
+      "id": "story_dragon_queen_b4",
+      "type": "normal",
+      "x": 150,
+      "y": 2300,
+      "positionMode": "right",
+      "speakerName": "آرزو",
+      "characterPath": "",
+      "charBgPath": "",
+      "sceneBgPath": "",
+      "text": "قول. حالا راه بیفت، سفر سه روزه داریم.",
+      "nextNodeId": "node_end",
+      "choices": []
+    }
+  ]
+}

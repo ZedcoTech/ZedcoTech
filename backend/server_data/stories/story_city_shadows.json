@@ -1,0 +1,119 @@
+{
+  "audio": {
+    "endSec": 15,
+    "filename": "",
+    "startSec": 0
+  },
+  "meta": {
+    "author": "شهرزاد",
+    "chapters": [
+      {
+        "description": "جسد سومین قربانی در بندر پیدا می‌شود و یاسین اولین تماس تلفنی قاتل را می‌گیرد.",
+        "id": "ch1",
+        "startNodeId": "story_city_shadows_a0",
+        "title": "فصل اول: ساعتِ سبز",
+        "unlockCost": 0
+      },
+      {
+        "description": "یاسین به در خانه همسایه‌ای می‌رود که هیچ‌وقت چهره‌اش را ندیده.",
+        "id": "ch2",
+        "startNodeId": "story_city_shadows_b0",
+        "title": "فصل دوم: همسایه‌ی خاموش",
+        "unlockCost": 8
+      }
+    ],
+    "coverFile": "",
+    "coverUrl": "https://intheposter.com/cdn/shop/files/the-manager-in-the-poster-1_2000x.jpg?v=1733910535",
+    "createdAt": "2026-11-26T22:30:48.078254",
+    "description": "کارآگر یاسین در شهری مه‌گرفته دنبال قاتلی است که هر بار یک ساعت فسفری سبز در صحنه جرم جا می‌گذارد. تنها سرنخ، همسایه‌ای است که هیچ‌وقت چهره‌اش را ندیده.",
+    "genreId": "crime",
+    "id": "story_city_shadows",
+    "isFeatured": false,
+    "published": true,
+    "rating": 1.0,
+    "ratingCount": 1,
+    "subtitle": "جنایی • کارآگر و ساعت سبز",
+    "title": "سایه‌های شهر",
+    "updatedAt": "2026-11-26T22:43:17.332826",
+    "version": 3
+  },
+  "nodes": [
+    {
+      "charBgPath": "fsurprise.png",
+      "characterPath": "male_neutral.png",
+      "choices": [],
+      "id": "story_city_shadows_a0",
+      "nextNodeId": "story_city_shadows_a1",
+      "positionMode": "left",
+      "sceneBgPath": "bg.png",
+      "speakerName": "یاسین",
+      "text": "باز یه ساعت سبز! دقیقاً کنار بدن، مثل دوتا قبلی.",
+      "type": "normal",
+      "x": 2500,
+      "y": 2200
+    },
+    {
+      "charBgPath": "",
+      "characterPath": "fem_neutral.png",
+      "choices": [],
+      "id": "story_city_shadows_a1",
+      "nextNodeId": "story_city_shadows_a2",
+      "positionMode": "right",
+      "sceneBgPath": "bg.png",
+      "speakerName": "لیلا",
+      "text": "یاسین، خط نگاه نکن. اول دستمال بذار، بعد عکس بگیر.",
+      "type": "normal",
+      "x": 2150,
+      "y": 2200
+    },
+    {
+      "charBgPath": "fsurprise.png",
+      "characterPath": "male_neutral.png",
+      "choices": [],
+      "id": "story_city_shadows_a2",
+      "nextNodeId": "story_city_shadows_a3",
+      "positionMode": "left",
+      "sceneBgPath": "bg.png",
+      "speakerName": "یاسین",
+      "text": "لیلا، سه نفر مُردن. این دفعه به من اجازه بده اسمش رو صدا کنم!",
+      "type": "normal",
+      "x": 1800,
+      "y": 2200
+    },
+    {
+      "charBgPath": "fsurprise.png",
+      "characterPath": "fem_neutral.png",
+      "choices": [],
+      "id": "story_city_shadows_a3",
+      "nextNodeId": "story_city_shadows_a4",
+      "positionMode": "right",
+      "sceneBgPath": "bg.png",
+      "speakerName": "لیلا",
+      "text": "زنگ خورد؟ کی؟",
+      "type": "normal",
+      "x": 1450,
+      "y": 2200
+    },
+    {
+      "charBgPath": "fsurprise.png",
+      "characterPath": "male_neutral.png",
+      "choices": [],
+      "id": "story_city_shadows_a4",
+      "nextNodeId": "",
+      "positionMode": "left",
+      "sceneBgPath": "bg.png",
+      "speakerName": "یاسین",
+      "text": "همون همسایه‌ی اسرارآمیز. گفت: «دو تا مونده، کارآگر.»",
+      "type": "normal",
+      "x": 1100,
+      "y": 2200
+    }
+  ],
+  "settings": {
+    "charLimits": {
+      "center": 280,
+      "left": 190,
+      "right": 190
+    }
+  }
+}
