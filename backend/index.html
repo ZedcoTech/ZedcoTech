@@ -1,0 +1,1939 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استودیو داستان‌سازی شهرزاد</title>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0D12;
+      --surface: #141822;
+      --surface-alt: #1C2230;
+      --border: #2B3346;
+      --border-light: #3E4A66;
+      --primary: #1FA293;
+      --primary-dark: #12695F;
+      --accent: #D99B26;
+      --accent-dark: #8F6210;
+      --gold: #F5C451;
+      --danger: #D64545;
+      --danger-dark: #8A2323;
+      --text: #F0EDE6;
+      --text-sub: #949EB2;
+      --text-faint: #5A6378;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Vazirmatn', sans-serif; }
+
+    body {
+      background: var(--bg); color: var(--text); height: 100vh; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+
+    .btn {
+      background: var(--surface-alt); color: var(--text);
+      border: 1px solid var(--border-light); border-bottom: 3px solid var(--border);
+      padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      gap: 6px; transition: transform 0.06s; white-space: nowrap;
+    }
+    .btn:active { transform: translateY(2px); border-bottom-width: 1px; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); border-bottom-color: var(--primary-dark); color: #fff; }
+    .btn-gold { background: var(--accent); border-color: var(--accent); border-bottom-color: var(--accent-dark); color: #fff; }
+    .btn-danger { background: var(--danger); border-color: var(--danger); border-bottom-color: var(--danger-dark); color: #fff; }
+    .btn-sm { padding: 4px 9px; font-size: 11px; }
+
+    .form-control {
+      background: var(--bg); border: 1.5px solid var(--border); color: var(--text);
+      padding: 8px 10px; border-radius: 7px; font-size: 12px; width: 100%;
+    }
+    .form-control:focus { outline: none; border-color: var(--primary); }
+    textarea.form-control { resize: vertical; min-height: 75px; line-height: 1.7; }
+
+    /* ===== صفحه ۱: داشبورد ===== */
+    #lobby-view {
+      flex: 1; display: flex; flex-direction: column; overflow-y: auto; padding: 32px;
+      background: radial-gradient(circle at top right, #161D2B, #0B0D12 60%);
+    }
+    .lobby-header {
+      max-width: 1100px; width: 100%; margin: 0 auto 28px; display: flex;
+      justify-content: space-between; align-items: center; border-bottom: 2px solid var(--border);
+      padding-bottom: 18px;
+    }
+    .lobby-title h1 { font-size: 24px; color: var(--gold); }
+    .lobby-title p { font-size: 13px; color: var(--text-sub); margin-top: 4px; }
+    .stories-grid {
+      max-width: 1100px; width: 100%; margin: 0 auto; display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px;
+    }
+    .story-card {
+      background: var(--surface); border: 2px solid var(--border-light); border-bottom-width: 5px;
+      border-radius: 12px; padding: 18px; display: flex; flex-direction: column;
+      justify-content: space-between; gap: 14px;
+    }
+    .story-card h3 { font-size: 17px; color: var(--text); }
+    .story-card .meta { font-size: 12px; color: var(--text-sub); display: flex; justify-content: space-between; }
+    .story-card-actions { display: flex; gap: 8px; margin-top: 8px; }
+
+    /* ===== صفحه ۲: ویرایشگر ===== */
+    #editor-view { display: none; flex: 1; flex-direction: column; height: 100vh; overflow: hidden; }
+
+    header.editor-bar {
+      height: 56px; background: var(--surface); border-bottom: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 14px; z-index: 20; gap: 10px;
+    }
+    .story-name-input {
+      background: var(--bg); border: 1.5px solid var(--border); color: var(--gold);
+      font-weight: 700; font-size: 14px; padding: 6px 12px; border-radius: 7px; width: 210px;
+    }
+    .workspace { flex: 1; display: flex; overflow: hidden; position: relative; }
+
+    /* پنل فایل‌ها */
+    .assets-panel {
+      width: 295px; background: var(--surface); border-left: 2px solid var(--border);
+      display: flex; flex-direction: column; z-index: 15;
+    }
+    .cat-tabs { display: flex; border-bottom: 2px solid var(--border); }
+    .cat-tab {
+      flex: 1; padding: 10px 4px; text-align: center; font-size: 11px; font-weight: 700;
+      background: var(--bg); color: var(--text-sub); cursor: pointer; border-bottom: 2px solid transparent;
+      position: relative;
+    }
+    .cat-tab.active { background: var(--surface); color: var(--gold); border-bottom-color: var(--gold); }
+    .cat-tab .count-badge {
+      position: absolute; top: 4px; left: 6px; background: var(--surface-alt);
+      color: var(--text-sub); font-size: 9px; padding: 1px 5px; border-radius: 8px;
+    }
+
+    .folder-bar {
+      padding: 10px; background: var(--surface-alt); border-bottom: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .folder-row { display: flex; gap: 6px; align-items: center; }
+    .assets-grid {
+      flex: 1; overflow-y: auto; padding: 10px; display: grid;
+      grid-template-columns: repeat(2, 1fr); gap: 8px; align-content: start;
+    }
+    .asset-item {
+      background: var(--bg); border: 1.5px solid var(--border); border-radius: 8px;
+      padding: 6px; text-align: center; position: relative; transition: border-color .15s;
+    }
+    .asset-item:hover { border-color: var(--primary); }
+    .asset-item img {
+      width: 100%; height: 80px; object-fit: contain;
+      background-image: linear-gradient(45deg, #151922 25%, transparent 25%),
+                        linear-gradient(-45deg, #151922 25%, transparent 25%),
+                        linear-gradient(45deg, transparent 75%, #151922 75%),
+                        linear-gradient(-45deg, transparent 75%, #151922 75%);
+      background-size: 14px 14px; background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+      border-radius: 5px; cursor: pointer;
+    }
+    .asset-item .fname {
+      font-size: 10px; color: var(--text-sub); margin-top: 4px; direction: ltr;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .asset-del-btn {
+      position: absolute; top: 4px; left: 4px; background: rgba(214, 69, 69, 0.9);
+      color: #fff; border: none; width: 18px; height: 18px; border-radius: 4px;
+      font-size: 11px; cursor: pointer; z-index: 2;
+    }
+    .asset-use-btn {
+      position: absolute; top: 4px; right: 4px; background: var(--primary); color: #fff;
+      border: none; width: 20px; height: 20px; border-radius: 4px; font-size: 12px;
+      cursor: pointer; z-index: 2; display: none;
+    }
+    .asset-item:hover .asset-use-btn { display: flex; align-items: center; justify-content: center; }
+
+    /* بوم */
+    .canvas-container {
+      flex: 1; position: relative; overflow: hidden; background-color: #080A0E;
+      background-image: radial-gradient(#222A3C 1.3px, transparent 1.3px);
+      background-size: 26px 26px; cursor: grab;
+    }
+    .canvas-container:active { cursor: grabbing; }
+    #world { position: absolute; top: 0; left: 0; width: 6000px; height: 6000px; transform-origin: 0 0; }
+    #connections-svg {
+      position: absolute; top: 0; left: 0; width: 6000px; height: 6000px;
+      pointer-events: none; overflow: visible;
+    }
+
+    .node {
+      position: absolute; width: 265px; background: var(--surface);
+      border: 2px solid var(--border-light); border-bottom-width: 4px; border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65); user-select: none;
+    }
+    .node.selected {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 196, 81, 0.25), 0 12px 30px rgba(0, 0, 0, 0.85);
+    }
+    .node-header {
+      padding: 8px 11px; background: var(--surface-alt); border-bottom: 1px solid var(--border);
+      border-radius: 8px 8px 0 0; display: flex; justify-content: space-between;
+      align-items: center; cursor: move; font-size: 12px; font-weight: 700;
+    }
+    .badge { padding: 2px 7px; border-radius: 4px; font-size: 10px; font-weight: 700; }
+    .badge-start { background: #14532D; color: #4ADE80; border: 1px solid #22C55E; }
+    .badge-end { background: #7F1D1D; color: #FCA5A5; border: 1px solid #EF4444; }
+    .badge-normal { background: #1E293B; color: #94A3B8; }
+    .node-body { padding: 10px; font-size: 12px; }
+    .node-layers-info { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .node-mini-stage {
+      width: 42px; height: 42px; border-radius: 6px; background: var(--bg);
+      border: 1px solid var(--border); position: relative; overflow: hidden; flex-shrink: 0;
+    }
+    .node-mini-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .node-text-box {
+      background: var(--bg); padding: 7px 9px; border-radius: 6px; color: var(--text-sub);
+      font-size: 11px; line-height: 1.6; max-height: 54px; overflow: hidden; margin-bottom: 8px;
+    }
+    .node-output-row {
+      background: var(--surface-alt); border: 1px solid var(--border); padding: 5px 9px;
+      border-radius: 5px; font-size: 11px; display: flex; justify-content: space-between;
+      align-items: center; position: relative; margin-bottom: 4px;
+    }
+    .port-in {
+      position: absolute; top: 14px; right: -8px; width: 14px; height: 14px;
+      background: var(--primary); border: 2px solid #fff; border-radius: 50%;
+      cursor: crosshair; z-index: 5;
+    }
+    .port-out {
+      position: absolute; left: -8px; top: 50%; transform: translateY(-50%);
+      width: 14px; height: 14px; background: var(--gold); border: 2px solid #0B0D12;
+      border-radius: 50%; cursor: crosshair; z-index: 5;
+    }
+    .zoom-hud {
+      position: absolute; bottom: 16px; right: 16px; display: flex; gap: 6px;
+      z-index: 10; background: rgba(20, 24, 34, 0.9); padding: 6px;
+      border-radius: 10px; border: 1px solid var(--border);
+    }
+
+    /* پنل بازرس */
+    .inspector-panel {
+      width: 370px; background: var(--surface); border-right: 2px solid var(--border);
+      overflow-y: auto; padding: 14px; display: flex; flex-direction: column;
+      gap: 12px; z-index: 15;
+    }
+    .stage-preview {
+      width: 100%; height: 195px; border-radius: 10px; border: 2px solid var(--border-light);
+      position: relative; overflow: hidden; background: #07090D; display: flex; align-items: flex-end;
+    }
+    .stage-scene-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+    .stage-char-container {
+      position: absolute; bottom: 42px; width: 115px; height: 135px; z-index: 2;
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    .stage-char-container.right { right: 14px; }
+    .stage-char-container.left { left: 14px; }
+    .stage-char-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; z-index: 1; }
+    .stage-char-img { position: relative; width: 100%; height: 100%; object-fit: contain; z-index: 2; }
+    .stage-center-box {
+      position: absolute; inset: 16px; margin: auto; height: fit-content; max-height: 145px;
+      background: rgba(11, 13, 18, 0.88); border: 1.5px solid var(--gold); border-radius: 10px;
+      padding: 12px; text-align: center; z-index: 3; font-size: 12px; line-height: 1.7; overflow: hidden;
+    }
+    .stage-dialogue-bar {
+      position: relative; z-index: 3; width: 100%; background: rgba(11, 13, 18, 0.92);
+      border-top: 2px solid var(--accent); padding: 7px 12px;
+    }
+    .stage-dialogue-bar.left-align { text-align: left; }
+    .stage-dialogue-bar.right-align { text-align: right; }
+
+    .form-group { display: flex; flex-direction: column; gap: 4px; }
+    .form-group label { font-size: 11px; font-weight: 700; color: var(--text-sub); display: flex; justify-content: space-between; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .char-counter { font-size: 11px; font-weight: 700; }
+    .char-counter.over { color: var(--danger); }
+    .char-counter.ok { color: var(--primary); }
+    .choice-card {
+      background: var(--bg); border: 1.5px solid var(--border); border-radius: 8px;
+      padding: 9px; display: flex; flex-direction: column; gap: 7px;
+    }
+
+    /* ===== انتخابگر بصری دارایی (جدید) ===== */
+    .asset-picker-trigger {
+      display: flex; align-items: center; gap: 8px; background: var(--bg);
+      border: 1.5px solid var(--border); border-radius: 7px; padding: 5px;
+      cursor: pointer; transition: border-color .15s; width: 100%;
+    }
+    .asset-picker-trigger:hover { border-color: var(--primary); }
+    .asset-picker-trigger .thumb {
+      width: 44px; height: 44px; border-radius: 5px; background: var(--surface-alt);
+      border: 1px solid var(--border); flex-shrink: 0; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      background-image: linear-gradient(45deg, #151922 25%, transparent 25%),
+                        linear-gradient(-45deg, #151922 25%, transparent 25%),
+                        linear-gradient(45deg, transparent 75%, #151922 75%),
+                        linear-gradient(-45deg, transparent 75%, #151922 75%);
+      background-size: 10px 10px; background-position: 0 0, 0 5px, 5px -5px, -5px 0;
+    }
+    .asset-picker-trigger .thumb img { width: 100%; height: 100%; object-fit: contain; }
+    .asset-picker-trigger .thumb .empty-icon { font-size: 16px; color: var(--text-faint); }
+    .asset-picker-trigger .info { flex: 1; text-align: right; overflow: hidden; }
+    .asset-picker-trigger .info .name {
+      font-size: 11px; color: var(--text); direction: ltr; text-align: right;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .asset-picker-trigger .info .hint { font-size: 9px; color: var(--text-faint); }
+    .asset-picker-trigger .edit-icon { color: var(--gold); font-size: 14px; padding: 0 4px; }
+
+    .picker-modal-box { width: 860px; max-width: 96vw; height: 82vh; max-height: 82vh; }
+    .picker-layout { display: grid; grid-template-columns: 1fr 280px; gap: 14px; flex: 1; min-height: 0; }
+    .picker-left { display: flex; flex-direction: column; min-height: 0; gap: 10px; }
+    .picker-folder-bar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .picker-folder-chip {
+      background: var(--bg); border: 1.5px solid var(--border); color: var(--text-sub);
+      padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 700;
+      cursor: pointer; transition: all .15s;
+    }
+    .picker-folder-chip:hover { border-color: var(--primary); color: var(--text); }
+    .picker-folder-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .picker-grid {
+      flex: 1; overflow-y: auto; display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 10px; align-content: start; padding: 4px;
+    }
+    .picker-item {
+      background: var(--bg); border: 2px solid var(--border); border-radius: 8px;
+      padding: 6px; text-align: center; cursor: pointer; transition: all .15s;
+      position: relative;
+    }
+    .picker-item:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .picker-item.selected { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(31,162,147,.35); }
+    .picker-item img {
+      width: 100%; height: 90px; object-fit: contain;
+      background-image: linear-gradient(45deg, #151922 25%, transparent 25%),
+                        linear-gradient(-45deg, #151922 25%, transparent 25%),
+                        linear-gradient(45deg, transparent 75%, #151922 75%),
+                        linear-gradient(-45deg, transparent 75%, #151922 75%);
+      background-size: 12px 12px; background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+      border-radius: 5px;
+    }
+    .picker-item .pname {
+      font-size: 10px; color: var(--text-sub); margin-top: 4px; direction: ltr;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .picker-item .pfolder { font-size: 9px; color: var(--text-faint); }
+    .picker-right {
+      background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px;
+      padding: 12px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto;
+    }
+    .picker-preview-box {
+      width: 100%; height: 210px; background: var(--surface);
+      border: 1.5px solid var(--border); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      background-image: linear-gradient(45deg, #151922 25%, transparent 25%),
+                        linear-gradient(-45deg, #151922 25%, transparent 25%),
+                        linear-gradient(45deg, transparent 75%, #151922 75%),
+                        linear-gradient(-45deg, transparent 75%, #151922 75%);
+      background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+    .picker-preview-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .picker-preview-empty { color: var(--text-faint); font-size: 12px; text-align: center; padding: 20px; }
+
+    /* مودال‌های عمومی */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.82); display: none;
+      align-items: center; justify-content: center; z-index: 100; padding: 16px;
+    }
+    .modal-box {
+      background: var(--surface); border: 2px solid var(--border-light); border-radius: 12px;
+      width: 780px; max-width: 96vw; max-height: 92vh; overflow-y: auto; padding: 18px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .modal-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px;
+    }
+
+    /* برش گرید */
+    .slicer-workspace { display: grid; grid-template-columns: 1fr 270px; gap: 14px; }
+    .slicer-canvas-wrap {
+      background: #07090D; border: 1.5px solid var(--border); border-radius: 8px;
+      overflow: auto; max-height: 400px; display: flex; align-items: center;
+      justify-content: center; padding: 10px;
+    }
+    .onion-stage {
+      width: 240px; height: 240px; margin: 0 auto; border: 2px dashed var(--gold);
+      border-radius: 8px; position: relative;
+      background-image: linear-gradient(45deg, #161B26 25%, transparent 25%),
+                        linear-gradient(-45deg, #161B26 25%, transparent 25%),
+                        linear-gradient(45deg, transparent 75%, #161B26 75%),
+                        linear-gradient(-45deg, transparent 75%, #161B26 75%);
+      background-size: 16px 16px; overflow: hidden;
+    }
+    .onion-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    .sliced-thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .sliced-thumb-item {
+      background: var(--bg); border: 1.5px solid var(--border); border-radius: 6px;
+      padding: 5px; width: 90px; text-align: center;
+    }
+    .sliced-thumb-item img { width: 70px; height: 70px; object-fit: contain; }
+    .sliced-thumb-item input {
+      width: 100%; margin-top: 4px; font-size: 10px; padding: 3px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text); direction: ltr;
+    }
+
+    header.editor-bar { height: auto; min-height: 56px; flex-wrap: wrap; padding: 8px 14px; }
+    .workspace > * { min-width: 0; }
+    @media (max-width: 900px) {
+      #lobby-view { padding: 18px; }
+      .lobby-header { gap: 12px; flex-wrap: wrap; }
+      .workspace { display: flex; flex-direction: column; overflow-y: auto; }
+      .assets-panel { width: 100%; flex: none; max-height: 240px; overflow: auto; border-left: 0; }
+      .canvas-container { width: 100%; flex: none; min-height: 420px; touch-action: none; }
+      .inspector-panel { width: 100%; flex: none; max-height: none; overflow: visible; border: 0; }
+      .slicer-workspace { grid-template-columns: 1fr; }
+      .story-name-input { width: min(50vw, 210px); }
+      header.editor-bar { max-height: 32vh; overflow: auto; }
+      .picker-layout { grid-template-columns: 1fr; }
+      .picker-right { order: -1; }
+    }
+    @media (max-width: 480px) {
+      .stories-grid { grid-template-columns: 1fr; }
+      .row-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== داشبورد ===== -->
+  <div id="lobby-view">
+    <div class="lobby-header">
+      <div class="lobby-title">
+        <h1>استودیو داستان‌سازی شهرزاد</h1>
+        <p>مدیریت داستان‌ها، طراحی گراف دیالوگ‌ها، برش کاراکترها و تنظیم موسیقی صحنه</p>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <button class="btn" onclick="openImportJsonToNewStory()">وارد کردن JSON</button>
+        <button class="btn btn-gold" onclick="createNewStory()">+ ساخت داستان جدید</button>
+      </div>
+    </div>
+    <div class="stories-grid" id="stories-grid"></div>
+  </div>
+
+  <!-- ===== ویرایشگر ===== -->
+  <div id="editor-view">
+    <header class="editor-bar">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button class="btn" onclick="backToLobby()">← داشبورد</button>
+        <input type="text" id="story-title-input" class="story-name-input" placeholder="نام داستان..." onchange="updateStoryTitle(this.value)" />
+      </div>
+      <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="addDialogueNode()">+ افزودن صحنه</button>
+        <select id="chapter-select" class="form-control" style="width:145px" onchange="switchChapter(this.value)"></select>
+        <button class="btn" onclick="addChapter()">+ فصل</button>
+        <button class="btn" onclick="editChapter()">تنظیم فصل</button>
+        <button class="btn" onclick="deleteChapter()">حذف فصل</button>
+        <button class="btn" onclick="openMetadata()">مشخصات</button>
+        <button class="btn" onclick="autoLayout()">چیدمان خودکار</button>
+        <button class="btn" onclick="openAudioModal()">موزیک</button>
+        <button class="btn" onclick="openSettingsModal()">تنظیمات متن</button>
+        <button class="btn" onclick="openExportModal()">خروجی JSON</button>
+        <button class="btn btn-gold" onclick="saveCurrentStory()">ذخیره در سرور</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <!-- پنل فایل‌ها -->
+      <aside class="assets-panel">
+        <div class="cat-tabs">
+          <div class="cat-tab active" id="tab-characters" onclick="switchCategory('characters')">کاراکترها</div>
+          <div class="cat-tab" id="tab-char_bgs" onclick="switchCategory('char_bgs')">هاله احساسات</div>
+          <div class="cat-tab" id="tab-scene_bgs" onclick="switchCategory('scene_bgs')">بک‌گراند صحنه</div>
+        </div>
+        <div class="folder-bar">
+          <div class="folder-row">
+            <select id="folder-select" class="form-control" style="padding:5px 8px;" onchange="selectFolder(this.value)"></select>
+            <button class="btn btn-sm" title="پوشه جدید" onclick="promptNewFolder()">+ پوشه</button>
+            <button class="btn btn-danger btn-sm" id="del-folder-btn" title="حذف پوشه" onclick="deleteCurrentFolder()" style="display:none;">×</button>
+          </div>
+          <div class="folder-row">
+            <input type="file" id="direct-upload-input" accept="image/png,image/*" multiple style="display:none" onchange="uploadDirectFiles()" />
+            <button class="btn btn-primary btn-sm" style="flex:1;" onclick="document.getElementById('direct-upload-input').click()">آپلود PNG</button>
+            <button class="btn btn-gold btn-sm" style="flex:1;" onclick="openGridSlicerModal()">برش گرید</button>
+          </div>
+        </div>
+        <div class="assets-grid" id="assets-grid"></div>
+      </aside>
+
+      <!-- بوم -->
+      <main class="canvas-container" id="canvas-container">
+        <div id="world">
+          <svg id="connections-svg"></svg>
+          <div id="nodes-layer"></div>
+        </div>
+        <div class="zoom-hud">
+          <button class="btn btn-sm" onclick="changeZoom(0.12)" title="بزرگ‌نمایی">+</button>
+          <button class="btn btn-sm" onclick="fitGraphToScreen()" title="نمایش کل گراف">تمرکز روی گراف</button>
+          <button class="btn btn-sm" onclick="changeZoom(-0.12)" title="کوچک‌نمایی">-</button>
+        </div>
+      </main>
+
+      <!-- بازرس -->
+      <aside class="inspector-panel" id="inspector-panel"></aside>
+    </div>
+  </div>
+
+  <!-- ===== مودال انتخابگر بصری دارایی (جدید) ===== -->
+  <div class="modal-backdrop" id="asset-picker-modal">
+    <div class="modal-box picker-modal-box">
+      <div class="modal-header">
+        <strong style="color:var(--gold)" id="picker-title">انتخاب تصویر</strong>
+        <button class="btn btn-sm" onclick="closeModal('asset-picker-modal')">بستن</button>
+      </div>
+      <div class="picker-layout">
+        <div class="picker-left">
+          <div class="picker-folder-bar" id="picker-folder-bar"></div>
+          <div class="picker-grid" id="picker-grid"></div>
+        </div>
+        <div class="picker-right">
+          <div style="font-size:11px; font-weight:700; color:var(--primary);">پیش‌نمایش</div>
+          <div class="picker-preview-box" id="picker-preview-box">
+            <div class="picker-preview-empty">یک تصویر انتخاب کنید</div>
+          </div>
+          <div id="picker-preview-name" style="font-size:11px; color:var(--text-sub); direction:ltr; text-align:center; word-break:break-all;"></div>
+          <button class="btn btn-primary" id="picker-confirm-btn" onclick="confirmAssetPick()" disabled>انتخاب این تصویر</button>
+          <button class="btn" onclick="confirmAssetPick(true)">حذف انتخاب (خالی)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== مودال برش گرید ===== -->
+  <div class="modal-backdrop" id="slicer-modal">
+    <div class="modal-box" style="width: 900px;">
+      <div class="modal-header">
+        <strong style="color:var(--gold)">برش گرید تصاویر و بررسی هم‌اندازگی حالت‌های کاراکتر</strong>
+        <button class="btn btn-sm" onclick="closeModal('slicer-modal')">بستن</button>
+      </div>
+      <div class="row-2" style="grid-template-columns: 2fr 1fr 1fr 1fr 1fr;">
+        <div>
+          <label style="font-size:11px; color:var(--text-sub)">انتخاب تصویر یا اسپرایت‌شیت</label>
+          <input type="file" id="slicer-file-input" accept="image/*" class="form-control" style="padding:4px;" onchange="loadSlicerImage(event)" />
+        </div>
+        <div>
+          <label style="font-size:11px; color:var(--text-sub)">تعداد سطر</label>
+          <input type="number" id="slice-rows" value="1" min="1" max="10" class="form-control" oninput="processGridSlice()" />
+        </div>
+        <div>
+          <label style="font-size:11px; color:var(--text-sub)">تعداد ستون</label>
+          <input type="number" id="slice-cols" value="1" min="1" max="10" class="form-control" oninput="processGridSlice()" />
+        </div>
+        <div>
+          <label style="font-size:11px; color:var(--text-sub)">عرض خروجی (px)</label>
+          <input type="number" id="slice-out-w" value="512" min="64" max="2048" class="form-control" oninput="processGridSlice()" />
+        </div>
+        <div>
+          <label style="font-size:11px; color:var(--text-sub)">ارتفاع خروجی (px)</label>
+          <input type="number" id="slice-out-h" value="512" min="64" max="2048" class="form-control" oninput="processGridSlice()" />
+        </div>
+      </div>
+      <div class="slicer-workspace">
+        <div>
+          <div style="font-size:11px; color:var(--text-sub); margin-bottom:5px;">پیش‌نمایش خطوط برش روی تصویر اصلی:</div>
+          <div class="slicer-canvas-wrap">
+            <canvas id="slicer-preview-canvas"></canvas>
+          </div>
+          <div style="font-size:11px; color:var(--gold); margin-top:10px;">قطعات برش‌خورده (نام فایل‌ها را تنظیم و آپلود کنید):</div>
+          <div class="sliced-thumbs" id="sliced-thumbs"></div>
+        </div>
+        <div style="background:var(--bg); padding:12px; border-radius:8px; border:1px solid var(--border);">
+          <div style="font-size:12px; font-weight:700; color:var(--primary); margin-bottom:6px;">تست هم‌اندازگی (Onion Skin)</div>
+          <p style="font-size:11px; color:var(--text-sub); margin-bottom:10px; line-height:1.6;">
+            تمام تصاویر برش‌خورده + تصاویر فعلی این پوشه با شفافیت ۵۰٪ روی هم قرار می‌گیرند:
+          </p>
+          <div class="onion-stage" id="onion-stage"></div>
+          <label style="display:flex; align-items:center; gap:6px; font-size:11px; margin-top:10px; cursor:pointer;">
+            <input type="checkbox" id="onion-include-existing" checked onchange="updateOnionStage()" />
+            مقایسه با تصاویر قبلی همین پوشه
+          </label>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn btn-primary" onclick="uploadSlicedImages()">آپلود تمام قطعات در پوشه فعلی</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== مودال صدا ===== -->
+  <div class="modal-backdrop" id="audio-modal">
+    <div class="modal-box" style="width: 600px;">
+      <div class="modal-header">
+        <strong style="color:var(--gold)">تنظیم و برش موزیک داستان</strong>
+        <button class="btn btn-sm" onclick="stopAudioPreview(); closeModal('audio-modal')">بستن</button>
+      </div>
+      <div class="form-group">
+        <label>آپلود فایل صوتی جدید در سرور (MP3 / WAV / OGG)</label>
+        <div style="display:flex; gap:8px;">
+          <input type="file" id="audio-upload-input" accept="audio/*" class="form-control" style="padding:5px;" />
+          <button class="btn btn-primary" onclick="uploadAudioFile()">آپلود</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>انتخاب موزیک داستان</label>
+        <select id="story-audio-select" class="form-control" onchange="onSelectStoryAudio(this.value)"></select>
+      </div>
+      <audio id="audio-player" controls style="width:100%; height:38px; margin-top:4px;"></audio>
+      <div class="row-2">
+        <div class="form-group">
+          <label>ثانیه شروع کات (Start Sec)</label>
+          <input type="number" id="audio-start-sec" step="0.1" min="0" value="0" class="form-control" onchange="saveAudioTrim()" />
+        </div>
+        <div class="form-group">
+          <label>ثانیه پایان کات (End Sec)</label>
+          <input type="number" id="audio-end-sec" step="0.1" min="0" value="15" class="form-control" onchange="saveAudioTrim()" />
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <button class="btn btn-gold" onclick="playTrimmedSegment()">پخش تست بخش کات‌شده</button>
+        <button class="btn btn-primary" onclick="stopAudioPreview(); closeModal('audio-modal')">تایید تنظیمات صدا</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== مودال مشخصات ===== -->
+  <div class="modal-backdrop" id="metadata-modal">
+    <div class="modal-box" style="width:500px; max-height:90vh; overflow:auto">
+      <div class="modal-header"><strong>مشخصات داستان</strong><button class="btn" onclick="closeModal('metadata-modal')">بستن</button></div>
+      <div class="form-group"><label>زیرعنوان</label><input id="m-subtitle" class="form-control"></div>
+      <div class="form-group"><label>خلاصه</label><textarea id="m-description" class="form-control"></textarea></div>
+      <div class="form-group"><label>نویسنده</label><input id="m-author" class="form-control"></div>
+      <div class="form-group"><label>ژانر</label><select id="m-genre" class="form-control"><option value="romance">عاشقانه</option><option value="crime">جنایی</option><option value="fantasy">فانتزی</option><option value="horror">ترسناک</option><option value="history">تاریخی</option><option value="action">اکشن</option></select></div>
+      <div class="form-group"><label>آدرس کاور یا آپلود تصویر</label><input id="m-cover" class="form-control" placeholder="https://..."><input type="file" accept="image/*" onchange="uploadCover(this)"></div>
+      <div class="form-group"><label><input type="checkbox" id="m-featured"> داستان ویژه</label> <label><input type="checkbox" id="m-published"> انتشار عمومی</label></div>
+      <button class="btn btn-primary" onclick="saveMetadata()">تأیید</button>
+      <p>برای ثبت نهایی دکمه «ذخیره در سرور» را بزنید.</p>
+    </div>
+  </div>
+
+  <!-- ===== مودال تنظیمات متن ===== -->
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="modal-box" style="width: 480px;">
+      <div class="modal-header">
+        <strong style="color:var(--gold)">تنظیمات داستان و محدودیت کاراکتر متن</strong>
+        <button class="btn btn-sm" onclick="closeModal('settings-modal')">بستن</button>
+      </div>
+      <div class="form-group"><label>حداکثر کاراکتر دیالوگ سمت راست</label><input type="number" id="limit-right" min="20" max="1000" class="form-control" /></div>
+      <div class="form-group"><label>حداکثر کاراکتر دیالوگ سمت چپ</label><input type="number" id="limit-left" min="20" max="1000" class="form-control" /></div>
+      <div class="form-group"><label>حداکثر کاراکتر حالت وسط (راوی / افکار)</label><input type="number" id="limit-center" min="20" max="2000" class="form-control" /></div>
+      <button class="btn btn-primary" onclick="saveCharLimits()">ذخیره تنظیمات</button>
+    </div>
+  </div>
+
+  <!-- ===== مودال JSON ===== -->
+  <div class="modal-backdrop" id="json-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <strong id="json-modal-title" style="color:var(--gold)">خروجی JSON داستان</strong>
+        <button class="btn btn-sm" onclick="closeModal('json-modal')">بستن</button>
+      </div>
+      <textarea id="json-textarea" class="form-control" style="height:340px; font-family:monospace; direction:ltr; text-align:left;"></textarea>
+      <div style="display:flex; justify-content:flex-end; gap:8px;" id="json-modal-actions"></div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // وضعیت مرکزی
+    // ==========================================
+    let serverAssets = { characters: { root: [] }, char_bgs: { root: [] }, scene_bgs: { root: [] } };
+    let serverAudioList = [];
+    let activeCategory = 'characters';
+    let activeFolder = 'root';
+    let currentStory = null;
+    let activeChapterId = null;
+    let selectedNodeId = 'node_start';
+
+    const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    function validGraphIds(story) {
+      const safe = id => typeof id === 'string' && /^[A-Za-z0-9_.-]+$/.test(id);
+      const graphs = Array.isArray(story.chapters) && story.chapters.length ? story.chapters : [story];
+      return graphs.every(g => Array.isArray(g.nodes) && g.nodes.every(n => safe(n.id) && (!n.choices || (Array.isArray(n.choices) && n.choices.every(c => safe(c.id))))));
+    }
+
+    function chapterSnapshot() {
+      const c = currentStory.chapters.find(x => x.id === activeChapterId);
+      if (c) { c.nodes = currentStory.nodes; c.audio = currentStory.audio; c.settings = currentStory.settings; }
+    }
+
+    function activateChapter(id) {
+      const c = currentStory.chapters.find(x => x.id === id);
+      if (!c) return;
+      activeChapterId = id;
+      currentStory.nodes = c.nodes;
+      currentStory.audio = c.audio || {filename:'', startSec:0, endSec:15};
+      currentStory.settings = c.settings || {charLimits:{right:140,left:140,center:260}};
+      selectedNodeId = currentStory.nodes[0]?.id || 'node_start';
+      const select = document.getElementById('chapter-select');
+      select.replaceChildren(...currentStory.chapters.map(ch => {
+        const opt = document.createElement('option');
+        opt.value = ch.id; opt.textContent = ch.title; return opt;
+      }));
+      select.value = id;
+    }
+
+    function switchChapter(id) { chapterSnapshot(); stopAudioPreview(); activateChapter(id); renderGraph(); renderInspector(); }
+
+    function addChapter() {
+      chapterSnapshot();
+      const title = prompt('نام فصل جدید:', 'فصل جدید'); if (!title) return;
+      const raw = prompt('هزینه باز کردن فصل به الماس:', '0'); if (raw === null) return;
+      const cost = Number(raw); if (!Number.isSafeInteger(cost)||cost<0) return alert('هزینه باید عدد صحیح نامنفی باشد.');
+      const defaults = createDefaultStoryObject();
+      const id = 'chapter_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+      currentStory.chapters.push({id,title,description:'',unlockCost:cost,nodes:defaults.nodes,audio:defaults.audio,settings:defaults.settings});
+      activateChapter(id); renderGraph(); renderInspector();
+    }
+
+    function editChapter() {
+      const c = currentStory.chapters.find(x => x.id === activeChapterId);
+      const title = prompt('نام فصل:', c.title); if (title === null) return;
+      const description = prompt('خلاصه فصل:', c.description||''); if (description === null) return;
+      const raw = prompt('هزینه الماس:', String(c.unlockCost||0)); if (raw === null) return;
+      const cost = Number(raw); if (!title.trim()||!Number.isSafeInteger(cost)||cost<0) return alert('نام و هزینه معتبر وارد کنید.');
+      Object.assign(c, {title:title.trim(), description, unlockCost:cost});
+      activateChapter(c.id);
+    }
+
+    function deleteChapter() {
+      if (currentStory.chapters.length <= 1) return alert('داستان باید حداقل یک فصل داشته باشد.');
+      if (!confirm('این فصل حذف شود؟')) return;
+      currentStory.chapters = currentStory.chapters.filter(c => c.id !== activeChapterId);
+      activateChapter(currentStory.chapters[0].id);
+      renderGraph(); renderInspector();
+    }
+
+    function openMetadata() {
+      const m = currentStory.meta;
+      document.getElementById('m-subtitle').value = m.subtitle||'';
+      document.getElementById('m-description').value = m.description||'';
+      document.getElementById('m-author').value = m.author||'شهرزاد';
+      document.getElementById('m-genre').value = m.genreId||'fantasy';
+      document.getElementById('m-cover').value = m.coverUrl||'';
+      document.getElementById('m-featured').checked = !!m.isFeatured;
+      document.getElementById('m-published').checked = m.published !== false;
+      document.getElementById('metadata-modal').style.display = 'flex';
+    }
+
+    async function uploadCover(input) {
+      if (!input.files[0]) return;
+      const fd = new FormData(); fd.append('file', input.files[0]);
+      try {
+        const r = await fetch('/api/upload-cover', {method:'POST', body:fd});
+        const j = await r.json(); if (!r.ok) throw Error(j.error);
+        currentStory.meta.coverFile = j.filename;
+        document.getElementById('m-cover').value = '';
+        alert('کاور بارگذاری شد؛ برای ثبت نهایی داستان را ذخیره کنید.');
+      } catch(e) { alert(e.message); }
+      input.value = '';
+    }
+
+    function saveMetadata() {
+      const m = currentStory.meta;
+      m.subtitle = document.getElementById('m-subtitle').value;
+      m.description = document.getElementById('m-description').value;
+      m.author = document.getElementById('m-author').value;
+      m.genreId = document.getElementById('m-genre').value;
+      const url = document.getElementById('m-cover').value.trim();
+      if (url) { m.coverUrl = url; m.coverFile = ''; } else m.coverUrl = '';
+      m.isFeatured = document.getElementById('m-featured').checked;
+      m.published = document.getElementById('m-published').checked;
+      closeModal('metadata-modal');
+    }
+
+    // ==========================================
+    // وضعیت بوم
+    // ==========================================
+    let view = { x: -2100, y: -2150, scale: 1 };
+    let isPanning = false;
+    let panStart = { x: 0, y: 0 };
+    let draggingNode = null;
+    let dragOffset = { x: 0, y: 0 };
+    let linkingFrom = null;
+    let tempMouse = { x: 0, y: 0 };
+
+    const worldEl = document.getElementById('world');
+    const nodesLayerEl = document.getElementById('nodes-layer');
+    const svgEl = document.getElementById('connections-svg');
+    const canvasContainer = document.getElementById('canvas-container');
+
+    // ==========================================
+    // مقداردهی اولیه
+    // ==========================================
+    async function init() {
+      await fetchAssets();
+      await fetchAudioList();
+      await loadStoriesLobby();
+    }
+
+    async function loadStoriesLobby() {
+      const res = await fetch('/api/stories');
+      const stories = await res.json();
+      const grid = document.getElementById('stories-grid');
+      if (stories.length === 0) {
+        grid.innerHTML = `<div style="color:var(--text-sub); grid-column:1/-1; text-align:center; padding:40px;">
+          هنوز داستانی ساخته نشده است. روی «ساخت داستان جدید» کلیک کنید.
+        </div>`;
+        return;
+      }
+      grid.innerHTML = stories.map(s => `
+        <div class="story-card">
+          <div>
+            <h3>${escapeHtml(s.title)}</h3>
+            <div class="meta" style="margin-top:8px;">
+              <span>شناسه: ${s.id}</span><span>${s.nodeCount} گره</span>
+            </div>
+          </div>
+          <div class="story-card-actions">
+            <button class="btn btn-primary" style="flex:1;" onclick="openStory('${s.id}')">ویرایش گراف</button>
+            <button class="btn btn-danger" onclick="deleteStoryFromServer('${s.id}')">حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function createDefaultStoryObject(id, title) {
+      return {
+        meta: { id: id || 'story_' + Math.random().toString(36).substr(2, 6), title: title || 'داستان جدید', updatedAt: new Date().toISOString() },
+        settings: { charLimits: { right: 140, left: 140, center: 260 } },
+        audio: { filename: '', startSec: 0, endSec: 15 },
+        nodes: [
+          { id:'node_start', type:'start', x:2450, y:2300, positionMode:'right', speakerName:'شهرزاد',
+            characterPath:'', charBgPath:'', sceneBgPath:'', text:'داستان از اینجا آغاز می‌شود...',
+            nextNodeId:'node_end', choices:[] },
+          { id:'node_end', type:'end', x:2050, y:2300, positionMode:'center', speakerName:'',
+            characterPath:'', charBgPath:'', sceneBgPath:'', text:'پایان داستان.', nextNodeId:'', choices:[] }
+        ]
+      };
+    }
+
+    function createNewStory() { currentStory = createDefaultStoryObject(); enterEditor(); }
+
+    async function openStory(id) {
+      const res = await fetch(`/api/stories/${id}`);
+      if (!res.ok) return alert('خطا در باز کردن داستان');
+      currentStory = await res.json();
+      enterEditor();
+    }
+
+    async function deleteStoryFromServer(id) {
+      if (!confirm('این داستان برای همیشه حذف شود؟')) return;
+      await fetch(`/api/stories/${id}`, { method: 'DELETE' });
+      await loadStoriesLobby();
+    }
+
+    function enterEditor() {
+      if (!validGraphIds(currentStory)) { alert('شناسه گره یا انتخاب نامعتبر است.'); return; }
+      if (!Array.isArray(currentStory.chapters) || !currentStory.chapters.length) {
+        currentStory.chapters = [{id:'chapter_1', title:'فصل اول', description:'', unlockCost:0,
+          nodes:currentStory.nodes, audio:currentStory.audio, settings:currentStory.settings}];
+      }
+      activateChapter(currentStory.chapters[0].id);
+      document.getElementById('lobby-view').style.display = 'none';
+      document.getElementById('editor-view').style.display = 'flex';
+      document.getElementById('story-title-input').value = currentStory.meta.title;
+      selectedNodeId = currentStory.nodes[0]?.id || 'node_start';
+      renderAssetsSidebar();
+      fitGraphToScreen();
+      renderGraph();
+      renderInspector();
+    }
+
+    function backToLobby() {
+      stopAudioPreview();
+      document.getElementById('editor-view').style.display = 'none';
+      document.getElementById('lobby-view').style.display = 'flex';
+      loadStoriesLobby();
+    }
+
+    function updateStoryTitle(val) { currentStory.meta.title = val.trim() || 'بدون عنوان'; }
+
+    async function saveCurrentStory() {
+      chapterSnapshot();
+      currentStory.meta.updatedAt = new Date().toISOString();
+      const res = await fetch(`/api/stories/${currentStory.meta.id}`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(currentStory)
+      });
+      if (res.ok) {
+        const result = await res.json(); currentStory.meta.version = result.version;
+        alert('داستان با موفقیت روی سرور ذخیره شد.');
+      } else { const e = await res.json(); alert(e.error || 'ذخیره ناموفق بود.'); }
+    }
+
+    // ==========================================
+    // مدیریت فایل‌ها
+    // ==========================================
+    async function fetchAssets() {
+      const res = await fetch('/api/assets');
+      serverAssets = await res.json();
+      renderAssetsSidebar();
+      if (currentStory) renderInspector();
+    }
+
+    function switchCategory(cat) {
+      activeCategory = cat; activeFolder = 'root';
+      document.querySelectorAll('.cat-tab').forEach(el => el.classList.remove('active'));
+      document.getElementById(`tab-${cat}`).classList.add('active');
+      renderAssetsSidebar();
+    }
+
+    function selectFolder(folder) { activeFolder = folder; renderAssetsSidebar(); }
+
+    function renderAssetsSidebar() {
+      const foldersObj = serverAssets[activeCategory] || { root: [] };
+      const folderNames = Object.keys(foldersObj);
+      if (!foldersObj[activeFolder]) activeFolder = 'root';
+
+      const selectEl = document.getElementById('folder-select');
+      selectEl.innerHTML = folderNames.map(f => `
+        <option value="${f}" ${f === activeFolder ? 'selected' : ''}>
+          ${f === 'root' ? 'پوشه اصلی (Root)' : `📁 ${f} (${foldersObj[f].length})`}
+        </option>
+      `).join('');
+
+      document.getElementById('del-folder-btn').style.display = activeFolder === 'root' ? 'none' : 'inline-flex';
+
+      const files = foldersObj[activeFolder] || [];
+      const grid = document.getElementById('assets-grid');
+      if (files.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; color:var(--text-faint); padding:20px; font-size:11px;">
+          این پوشه خالی است
+        </div>`;
+        return;
+      }
+      grid.innerHTML = files.map(item => `
+        <div class="asset-item">
+          <button class="asset-del-btn" title="حذف" onclick="event.stopPropagation(); deleteAssetFile('${item.relativePath}')">×</button>
+          <button class="asset-use-btn" title="اعمال به گره فعلی" onclick="event.stopPropagation(); applyAssetToCurrentNode('${item.relativePath}', '${activeCategory}')">✓</button>
+          <img src="${item.url}" loading="lazy" />
+          <div class="fname" title="${item.relativePath}">${item.filename}</div>
+        </div>
+      `).join('');
+    }
+
+    // اعمال سریع از پنل کناری به گره فعلی
+    function applyAssetToCurrentNode(relativePath, category) {
+      if (!currentStory) return;
+      const node = currentStory.nodes.find(n => n.id === selectedNodeId);
+      if (!node) return;
+      const fieldMap = { characters: 'characterPath', char_bgs: 'charBgPath', scene_bgs: 'sceneBgPath' };
+      const field = fieldMap[category];
+      if (!field) return;
+      // برای کاراکتر و هاله در حالت وسط نمی‌توان انتخاب کرد
+      if ((category === 'characters' || category === 'char_bgs') && node.positionMode === 'center') {
+        alert('در حالت وسط (راوی) کاراکتر و هاله نمایش داده نمی‌شوند. ابتدا جهت نمایش را تغییر دهید.');
+        return;
+      }
+      node[field] = relativePath;
+      renderGraph();
+      renderInspector();
+    }
+
+    async function promptNewFolder() {
+      const name = prompt('نام پوشه جدید (مثلاً نام کاراکتر به انگلیسی):');
+      if (!name || !name.trim()) return;
+      const res = await fetch('/api/folders', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ category: activeCategory, folder: name })
+      });
+      const data = await res.json();
+      if (res.ok) { activeFolder = data.folder; await fetchAssets(); }
+    }
+
+    async function deleteCurrentFolder() {
+      if (activeFolder === 'root') return;
+      if (!confirm(`پوشه ${activeFolder} و تمام فایل‌های داخلش حذف شوند؟`)) return;
+      await fetch('/api/folders', {
+        method: 'DELETE', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ category: activeCategory, folder: activeFolder })
+      });
+      activeFolder = 'root';
+      await fetchAssets();
+    }
+
+    async function uploadDirectFiles() {
+      const input = document.getElementById('direct-upload-input');
+      if (!input.files || input.files.length === 0) return;
+      const fd = new FormData();
+      fd.append('category', activeCategory);
+      fd.append('folder', activeFolder);
+      for (const file of input.files) fd.append('files', file);
+      await fetch('/api/upload-asset', { method: 'POST', body: fd });
+      input.value = '';
+      await fetchAssets();
+    }
+
+    async function deleteAssetFile(relativePath) {
+      if (!confirm('این تصویر از سرور حذف شود؟')) return;
+      await fetch('/api/delete-asset', {
+        method: 'DELETE', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ category: activeCategory, relativePath })
+      });
+      await fetchAssets();
+    }
+
+    function getAllFlatAssets(category) {
+      const foldersObj = serverAssets[category] || {};
+      const list = [];
+      Object.keys(foldersObj).forEach(folder => {
+        foldersObj[folder].forEach(item => list.push({ ...item, folder }));
+      });
+      return list;
+    }
+
+    // ==========================================
+    // انتخابگر بصری دارایی (جدید)
+    // ==========================================
+    let pickerState = {
+      category: null,
+      field: null,
+      currentSelection: null,
+      browseFolder: 'root',
+      chosenItem: null
+    };
+
+    const pickerTitles = {
+      characters: 'انتخاب کاراکتر (PNG)',
+      char_bgs: 'انتخاب هاله احساسات (PNG)',
+      scene_bgs: 'انتخاب بک‌گراند صحنه (PNG)'
+    };
+
+    function openAssetPicker(category, field, currentValue) {
+      pickerState.category = category;
+      pickerState.field = field;
+      pickerState.currentSelection = currentValue || '';
+      pickerState.chosenItem = null;
+      pickerState.browseFolder = activeFolder;
+      // اگر پوشه فعلی خالی بود، برو به root
+      const foldersObj = serverAssets[category] || { root: [] };
+      if (!foldersObj[pickerState.browseFolder]) pickerState.browseFolder = 'root';
+
+      document.getElementById('picker-title').textContent = pickerTitles[category] || 'انتخاب تصویر';
+      renderPickerFolders();
+      renderPickerGrid();
+      renderPickerPreview();
+      document.getElementById('asset-picker-modal').style.display = 'flex';
+    }
+
+    function renderPickerFolders() {
+      const foldersObj = serverAssets[pickerState.category] || { root: [] };
+      const folderNames = Object.keys(foldersObj);
+      const bar = document.getElementById('picker-folder-bar');
+      bar.innerHTML = folderNames.map(f => {
+        const count = foldersObj[f].length;
+        const label = f === 'root' ? 'همه (Root)' : `📁 ${f}`;
+        return `<button class="picker-folder-chip ${f === pickerState.browseFolder ? 'active' : ''}"
+                  onclick="switchPickerFolder('${escapeHtml(f)}')">
+                  ${escapeHtml(label)} <span style="opacity:.7">(${count})</span>
+                </button>`;
+      }).join('');
+    }
+
+    function switchPickerFolder(folder) {
+      pickerState.browseFolder = folder;
+      renderPickerFolders();
+      renderPickerGrid();
+    }
+
+    function renderPickerGrid() {
+      const foldersObj = serverAssets[pickerState.category] || { root: [] };
+      const files = foldersObj[pickerState.browseFolder] || [];
+      const grid = document.getElementById('picker-grid');
+
+      if (files.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; color:var(--text-faint); padding:40px; font-size:12px;">
+          این پوشه خالی است. از پنل کناری فایل آپلود کنید.
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = files.map(item => {
+        const isSelected = pickerState.currentSelection === item.relativePath ||
+                          (pickerState.chosenItem && pickerState.chosenItem.relativePath === item.relativePath);
+        const folderLabel = item.folder && item.folder !== 'root' ? item.folder : '';
+        return `
+          <div class="picker-item ${isSelected ? 'selected' : ''}"
+               onclick="choosePickerItem('${escapeHtml(item.relativePath)}')"
+               ondblclick="confirmAssetPick()">
+            <img src="${item.url}" loading="lazy" />
+            <div class="pname" title="${item.relativePath}">${item.filename}</div>
+            ${folderLabel ? `<div class="pfolder">${escapeHtml(folderLabel)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function choosePickerItem(relativePath) {
+      const foldersObj = serverAssets[pickerState.category] || {};
+      let found = null;
+      for (const folder of Object.keys(foldersObj)) {
+        const f = foldersObj[folder].find(x => x.relativePath === relativePath);
+        if (f) { found = { ...f, folder }; break; }
+      }
+      pickerState.chosenItem = found;
+      renderPickerGrid();
+      renderPickerPreview();
+    }
+
+    function renderPickerPreview() {
+      const box = document.getElementById('picker-preview-box');
+      const nameEl = document.getElementById('picker-preview-name');
+      const confirmBtn = document.getElementById('picker-confirm-btn');
+
+      const item = pickerState.chosenItem;
+      if (!item) {
+        box.innerHTML = `<div class="picker-preview-empty">یک تصویر انتخاب کنید</div>`;
+        nameEl.textContent = '';
+        confirmBtn.disabled = true;
+        return;
+      }
+      box.innerHTML = `<img src="${item.url}" />`;
+      nameEl.textContent = item.relativePath;
+      confirmBtn.disabled = false;
+    }
+
+    function confirmAssetPick(clearSelection) {
+      if (clearSelection) {
+        applyPickedAsset('');
+        closeModal('asset-picker-modal');
+        return;
+      }
+      if (!pickerState.chosenItem) return;
+      applyPickedAsset(pickerState.chosenItem.relativePath);
+      closeModal('asset-picker-modal');
+    }
+
+    function applyPickedAsset(relativePath) {
+      const node = currentStory.nodes.find(n => n.id === selectedNodeId);
+      if (!node) return;
+      node[pickerState.field] = relativePath;
+      renderGraph();
+      renderInspector();
+    }
+
+    // ==========================================
+    // برش گرید
+    // ==========================================
+    let slicerSourceImg = null;
+    let slicedBlobs = [];
+
+    function openGridSlicerModal() {
+      slicerSourceImg = null; slicedBlobs = [];
+      document.getElementById('slicer-file-input').value = '';
+      document.getElementById('sliced-thumbs').innerHTML = '';
+      const canvas = document.getElementById('slicer-preview-canvas');
+      canvas.width = 300; canvas.height = 180;
+      canvas.getContext('2d').clearRect(0, 0, 300, 180);
+      document.getElementById('slicer-modal').style.display = 'flex';
+      updateOnionStage();
+    }
+
+    function loadSlicerImage(e) {
+      const file = e.target.files?.[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => { slicerSourceImg = img; processGridSlice(); };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function processGridSlice() {
+      if (!slicerSourceImg) return;
+      const rows = Math.max(1, parseInt(document.getElementById('slice-rows').value) || 1);
+      const cols = Math.max(1, parseInt(document.getElementById('slice-cols').value) || 1);
+      const outW = Math.max(32, parseInt(document.getElementById('slice-out-w').value) || 512);
+      const outH = Math.max(32, parseInt(document.getElementById('slice-out-h').value) || 512);
+
+      const prevCanvas = document.getElementById('slicer-preview-canvas');
+      const maxPrevW = 460;
+      const scale = Math.min(1, maxPrevW / slicerSourceImg.width);
+      prevCanvas.width = slicerSourceImg.width * scale;
+      prevCanvas.height = slicerSourceImg.height * scale;
+      const pCtx = prevCanvas.getContext('2d');
+      pCtx.clearRect(0, 0, prevCanvas.width, prevCanvas.height);
+      pCtx.drawImage(slicerSourceImg, 0, 0, prevCanvas.width, prevCanvas.height);
+
+      pCtx.strokeStyle = '#F5C451'; pCtx.lineWidth = 2;
+      const cellPrevW = prevCanvas.width / cols;
+      const cellPrevH = prevCanvas.height / rows;
+      for (let r = 1; r < rows; r++) {
+        pCtx.beginPath(); pCtx.moveTo(0, r * cellPrevH); pCtx.lineTo(prevCanvas.width, r * cellPrevH); pCtx.stroke();
+      }
+      for (let c = 1; c < cols; c++) {
+        pCtx.beginPath(); pCtx.moveTo(c * cellPrevW, 0); pCtx.lineTo(c * cellPrevW, prevCanvas.height); pCtx.stroke();
+      }
+
+      slicedBlobs = [];
+      const srcCellW = slicerSourceImg.width / cols;
+      const srcCellH = slicerSourceImg.height / rows;
+      const tempCanvas = document.createElement('canvas');
+      tempCanvas.width = outW; tempCanvas.height = outH;
+      const tCtx = tempCanvas.getContext('2d');
+
+      let idx = 1;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          tCtx.clearRect(0, 0, outW, outH);
+          tCtx.drawImage(slicerSourceImg, c * srcCellW, r * srcCellH, srcCellW, srcCellH, 0, 0, outW, outH);
+          const dataUrl = tempCanvas.toDataURL('image/png');
+          const prefix = activeFolder === 'root' ? 'pose' : activeFolder;
+          slicedBlobs.push({ dataUrl, filename: `${prefix}_${idx}.png` });
+          idx++;
+        }
+      }
+      renderSlicedThumbs();
+      updateOnionStage();
+    }
+
+    function renderSlicedThumbs() {
+      const container = document.getElementById('sliced-thumbs');
+      container.innerHTML = slicedBlobs.map((item, i) => `
+        <div class="sliced-thumb-item">
+          <img src="${item.dataUrl}" />
+          <input type="text" value="${item.filename}" oninput="slicedBlobs[${i}].filename = this.value" />
+        </div>
+      `).join('');
+    }
+
+    function updateOnionStage() {
+      const stage = document.getElementById('onion-stage');
+      const includeExisting = document.getElementById('onion-include-existing').checked;
+      let imgsHtml = '';
+      if (includeExisting) {
+        const existing = (serverAssets[activeCategory]?.[activeFolder]) || [];
+        existing.forEach(item => { imgsHtml += `<img src="${item.url}" style="opacity: 0.45;" />`; });
+      }
+      slicedBlobs.forEach(item => { imgsHtml += `<img src="${item.dataUrl}" style="opacity: 0.55;" />`; });
+      stage.innerHTML = imgsHtml;
+    }
+
+    async function uploadSlicedImages() {
+      if (slicedBlobs.length === 0) return alert('ابتدا یک تصویر انتخاب کنید.');
+      const fd = new FormData();
+      fd.append('category', activeCategory);
+      fd.append('folder', activeFolder);
+      for (const item of slicedBlobs) {
+        const res = await fetch(item.dataUrl);
+        const blob = await res.blob();
+        const fname = item.filename.endsWith('.png') ? item.filename : `${item.filename}.png`;
+        fd.append('files', blob, fname);
+      }
+      await fetch('/api/upload-asset', { method: 'POST', body: fd });
+      closeModal('slicer-modal');
+      await fetchAssets();
+    }
+
+    // ==========================================
+    // صدا
+    // ==========================================
+    let trimInterval = null;
+
+    async function fetchAudioList() {
+      const res = await fetch('/api/audio');
+      serverAudioList = await res.json();
+    }
+
+    function openAudioModal() {
+      const select = document.getElementById('story-audio-select');
+      select.innerHTML = `<option value="">-- بدون موزیک --</option>` +
+        serverAudioList.map(a => `
+          <option value="${a.filename}" ${a.filename === currentStory.audio.filename ? 'selected' : ''}>${a.filename}</option>
+        `).join('');
+      document.getElementById('audio-start-sec').value = currentStory.audio.startSec || 0;
+      document.getElementById('audio-end-sec').value = currentStory.audio.endSec || 15;
+      const player = document.getElementById('audio-player');
+      player.src = currentStory.audio.filename ? `/files/audio/${currentStory.audio.filename}` : '';
+      document.getElementById('audio-modal').style.display = 'flex';
+    }
+
+    async function uploadAudioFile() {
+      const input = document.getElementById('audio-upload-input');
+      if (!input.files?.[0]) return;
+      const fd = new FormData(); fd.append('file', input.files[0]);
+      const res = await fetch('/api/upload-audio', { method: 'POST', body: fd });
+      if (res.ok) {
+        const data = await res.json();
+        await fetchAudioList();
+        currentStory.audio.filename = data.filename;
+        openAudioModal();
+      }
+    }
+
+    function onSelectStoryAudio(filename) {
+      currentStory.audio.filename = filename;
+      const player = document.getElementById('audio-player');
+      player.src = filename ? `/files/audio/${filename}` : '';
+    }
+
+    function saveAudioTrim() {
+      currentStory.audio.startSec = parseFloat(document.getElementById('audio-start-sec').value) || 0;
+      currentStory.audio.endSec = parseFloat(document.getElementById('audio-end-sec').value) || 0;
+    }
+
+    function playTrimmedSegment() {
+      saveAudioTrim();
+      const player = document.getElementById('audio-player');
+      if (!player.src) return alert('ابتدا یک فایل صوتی انتخاب کنید.');
+      stopAudioPreview();
+      player.currentTime = currentStory.audio.startSec;
+      player.play();
+      trimInterval = setInterval(() => {
+        if (currentStory.audio.endSec > currentStory.audio.startSec && player.currentTime >= currentStory.audio.endSec) {
+          stopAudioPreview();
+        }
+      }, 100);
+    }
+
+    function stopAudioPreview() {
+      if (trimInterval) clearInterval(trimInterval);
+      const player = document.getElementById('audio-player');
+      if (player) player.pause();
+    }
+
+    // ==========================================
+    // رندر گراف
+    // ==========================================
+    function updateWorldTransform() {
+      worldEl.style.transform = `translate(${view.x}px, ${view.y}px) scale(${view.scale})`;
+    }
+
+    function changeZoom(delta) {
+      view.scale = Math.min(1.8, Math.max(0.35, +(view.scale + delta).toFixed(2)));
+      updateWorldTransform();
+    }
+
+    function fitGraphToScreen() {
+      if (!currentStory || currentStory.nodes.length === 0) return;
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      currentStory.nodes.forEach(n => {
+        minX = Math.min(minX, n.x); minY = Math.min(minY, n.y);
+        maxX = Math.max(maxX, n.x + 270); maxY = Math.max(maxY, n.y + 200);
+      });
+      const rect = canvasContainer.getBoundingClientRect();
+      const centerX = (minX + maxX) / 2;
+      const centerY = (minY + maxY) / 2;
+      view.scale = 0.9;
+      view.x = (rect.width / 2) - (centerX * view.scale);
+      view.y = (rect.height / 2) - (centerY * view.scale);
+      updateWorldTransform();
+    }
+
+    // Touch gestures
+    let touchOrigin = null;
+    canvasContainer.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) return;
+      const t = e.touches[0]; touchOrigin = {x:t.clientX,y:t.clientY,target:e.target};
+      e.target.dispatchEvent(new MouseEvent('mousedown',{bubbles:true,cancelable:true,clientX:t.clientX,clientY:t.clientY,button:0}));
+      e.preventDefault();
+    }, {passive:false});
+    canvasContainer.addEventListener('touchmove', e => {
+      if (!touchOrigin || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      window.dispatchEvent(new MouseEvent('mousemove',{bubbles:true,clientX:t.clientX,clientY:t.clientY,buttons:1}));
+      e.preventDefault();
+    }, {passive:false});
+    canvasContainer.addEventListener('touchend', e => {
+      if (!touchOrigin || !e.changedTouches.length) return;
+      const t = e.changedTouches[0];
+      const dest = document.elementFromPoint(t.clientX,t.clientY) || touchOrigin.target;
+      dest.dispatchEvent(new MouseEvent('mouseup',{bubbles:true,clientX:t.clientX,clientY:t.clientY,button:0}));
+      if (Math.hypot(t.clientX-touchOrigin.x,t.clientY-touchOrigin.y) < 8) {
+        touchOrigin.target.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:t.clientX,clientY:t.clientY}));
+      }
+      touchOrigin = null; e.preventDefault();
+    }, {passive:false});
+    canvasContainer.addEventListener('touchcancel', () => {
+      touchOrigin = null; window.dispatchEvent(new MouseEvent('mouseup',{bubbles:true}));
+    });
+
+    canvasContainer.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      changeZoom(e.deltaY < 0 ? 0.08 : -0.08);
+    }, { passive: false });
+
+    function renderGraph() {
+      nodesLayerEl.innerHTML = '';
+
+      currentStory.nodes.forEach(node => {
+        const el = document.createElement('div');
+        el.className = `node ${node.id === selectedNodeId ? 'selected' : ''}`;
+        el.style.left = `${node.x}px`;
+        el.style.top = `${node.y}px`;
+        el.dataset.id = node.id;
+
+        const isStart = node.type === 'start';
+        const isEnd = node.type === 'end';
+        const badgeClass = isStart ? 'badge-start' : isEnd ? 'badge-end' : 'badge-normal';
+        const badgeLabel = isStart ? 'شروع داستان' : isEnd ? 'پایان داستان' : 'صحنه';
+        const posLabel = node.positionMode === 'center' ? 'وسط' : node.positionMode === 'left' ? 'چپ' : 'راست';
+        const headerTitle = node.positionMode === 'center' ? `راوی (${posLabel})` : `${node.speakerName || 'بدون نام'} (${posLabel})`;
+
+        let outputsHtml = '';
+        if (!isEnd) {
+          if (node.choices && node.choices.length > 0) {
+            outputsHtml = node.choices.map((ch, idx) => `
+              <div class="node-output-row" data-choice-id="${ch.id}">
+                <span style="max-width:170px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+                  ${escapeHtml(ch.text || `دکمه ${idx + 1}`)}
+                </span>
+                <span style="color:var(--gold); font-size:10px;">
+                  ${ch.diamondCost > 0 ? `${ch.diamondCost} الماس` : 'رایگان'}
+                </span>
+                <div class="port-out" title="وصل کردن به صحنه بعدی"
+                     onmousedown="startLink(event, '${node.id}', '${ch.id}')"></div>
+              </div>
+            `).join('');
+          } else {
+            outputsHtml = `
+              <div class="node-output-row" data-choice-id="direct" style="border-color: var(--primary-dark);">
+                <span style="color:var(--primary);">ادامه مستقیم (بدون دکمه)</span>
+                <div class="port-out" style="background:var(--primary);" title="وصل کردن مستقیم به صحنه بعدی"
+                     onmousedown="startLink(event, '${node.id}', null)"></div>
+              </div>
+            `;
+          }
+        }
+
+        el.innerHTML = `
+          ${!isStart ? `<div class="port-in" title="ورودی مسیر" onmouseup="endLink(event, '${node.id}')"></div>` : ''}
+          <div class="node-header" onmousedown="startNodeDrag(event, '${node.id}')">
+            <span>${escapeHtml(headerTitle)}</span>
+            <span class="badge ${badgeClass}">${badgeLabel}</span>
+          </div>
+          <div class="node-body" onclick="selectNode('${node.id}')">
+            <div class="node-layers-info">
+              <div class="node-mini-stage">
+                ${node.sceneBgPath ? `<img src="/files/assets/scene_bgs/${node.sceneBgPath}" />` : ''}
+                ${node.positionMode !== 'center' && node.charBgPath ? `<img src="/files/assets/char_bgs/${node.charBgPath}" />` : ''}
+                ${node.positionMode !== 'center' && node.characterPath ? `<img src="/files/assets/characters/${node.characterPath}" />` : ''}
+              </div>
+              <div style="font-size:10px; color:var(--text-sub); line-height:1.5; overflow:hidden;">
+                <div>صحنه: ${node.sceneBgPath || 'ندارد'}</div>
+                ${node.positionMode !== 'center' ? `<div>کاراکتر: ${node.characterPath || 'ندارد'}</div>` : '<div>حالت تمام‌صفحه (وسط)</div>'}
+              </div>
+            </div>
+            <div class="node-text-box">${escapeHtml(node.text || '...')}</div>
+            ${outputsHtml}
+          </div>
+        `;
+        nodesLayerEl.appendChild(el);
+      });
+      renderConnections();
+    }
+
+    function renderConnections() {
+      let paths = '';
+      currentStory.nodes.forEach(src => {
+        if (src.type === 'end') return;
+        const srcEl = nodesLayerEl.querySelector(`.node[data-id="${src.id}"]`);
+        if (!srcEl) return;
+
+        if (src.choices && src.choices.length > 0) {
+          src.choices.forEach(ch => {
+            if (!ch.targetNodeId) return;
+            const dst = currentStory.nodes.find(n => n.id === ch.targetNodeId);
+            if (!dst) return;
+            const rowEl = srcEl.querySelector(`.node-output-row[data-choice-id="${ch.id}"]`);
+            const sy = rowEl ? src.y + rowEl.offsetTop + rowEl.offsetHeight / 2 : src.y + 90;
+            const color = ch.diamondCost > 0 ? '#F5C451' : '#D99B26';
+            paths += buildBezier(src.x, sy, dst.x + 265, dst.y + 20, color);
+          });
+        } else if (src.nextNodeId) {
+          const dst = currentStory.nodes.find(n => n.id === src.nextNodeId);
+          if (!dst) return;
+          const rowEl = srcEl.querySelector(`.node-output-row[data-choice-id="direct"]`);
+          const sy = rowEl ? src.y + rowEl.offsetTop + rowEl.offsetHeight / 2 : src.y + 90;
+          paths += buildBezier(src.x, sy, dst.x + 265, dst.y + 20, '#1FA293');
+        }
+      });
+
+      if (linkingFrom) {
+        const src = currentStory.nodes.find(n => n.id === linkingFrom.nodeId);
+        const srcEl = nodesLayerEl.querySelector(`.node[data-id="${linkingFrom.nodeId}"]`);
+        const sel = linkingFrom.choiceId ? `[data-choice-id="${linkingFrom.choiceId}"]` : `[data-choice-id="direct"]`;
+        const rowEl = srcEl?.querySelector(`.node-output-row${sel}`);
+        if (src) {
+          const sy = rowEl ? src.y + rowEl.offsetTop + rowEl.offsetHeight / 2 : src.y + 90;
+          paths += buildBezier(src.x, sy, tempMouse.x, tempMouse.y, '#FFFFFF', true);
+        }
+      }
+      svgEl.innerHTML = paths;
+    }
+
+    function buildBezier(x1, y1, x2, y2, color, dashed = false) {
+      const dx = Math.abs(x1 - x2) * 0.45 + 45;
+      const d = `M ${x1} ${y1} C ${x1 - dx} ${y1}, ${x2 + dx} ${y2}, ${x2} ${y2}`;
+      return `
+        <path d="${d}" fill="none" stroke="${color}" stroke-width="2.5" ${dashed ? 'stroke-dasharray="6,6"' : ''} />
+        <circle cx="${x2}" cy="${y2}" r="4.5" fill="${color}" />
+      `;
+    }
+
+    // تعاملات بوم
+    canvasContainer.addEventListener('mousedown', (e) => {
+      if (e.target === canvasContainer || e.target === worldEl || e.target === svgEl) {
+        isPanning = true;
+        panStart = { x: e.clientX - view.x, y: e.clientY - view.y };
+      }
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      if (isPanning) {
+        view.x = e.clientX - panStart.x;
+        view.y = e.clientY - panStart.y;
+        updateWorldTransform();
+      } else if (draggingNode) {
+        const rect = canvasContainer.getBoundingClientRect();
+        draggingNode.x = (e.clientX - rect.left - view.x) / view.scale - dragOffset.x;
+        draggingNode.y = (e.clientY - rect.top - view.y) / view.scale - dragOffset.y;
+        const el = nodesLayerEl.querySelector(`.node[data-id="${draggingNode.id}"]`);
+        if (el) { el.style.left = `${draggingNode.x}px`; el.style.top = `${draggingNode.y}px`; }
+        renderConnections();
+      } else if (linkingFrom) {
+        const rect = canvasContainer.getBoundingClientRect();
+        tempMouse.x = (e.clientX - rect.left - view.x) / view.scale;
+        tempMouse.y = (e.clientY - rect.top - view.y) / view.scale;
+        renderConnections();
+      }
+    });
+
+    window.addEventListener('mouseup', () => {
+      isPanning = false; draggingNode = null;
+      if (linkingFrom) { linkingFrom = null; renderConnections(); }
+    });
+
+    function startNodeDrag(e, nodeId) {
+      e.stopPropagation();
+      selectNode(nodeId);
+      const node = currentStory.nodes.find(n => n.id === nodeId);
+      const rect = canvasContainer.getBoundingClientRect();
+      draggingNode = node;
+      dragOffset.x = (e.clientX - rect.left - view.x) / view.scale - node.x;
+      dragOffset.y = (e.clientY - rect.top - view.y) / view.scale - node.y;
+    }
+
+    function startLink(e, nodeId, choiceId) {
+      e.stopPropagation();
+      linkingFrom = { nodeId, choiceId };
+      const rect = canvasContainer.getBoundingClientRect();
+      tempMouse.x = (e.clientX - rect.left - view.x) / view.scale;
+      tempMouse.y = (e.clientY - rect.top - view.y) / view.scale;
+    }
+
+    function endLink(e, targetNodeId) {
+      e.stopPropagation();
+      if (!linkingFrom || linkingFrom.nodeId === targetNodeId) return;
+      const src = currentStory.nodes.find(n => n.id === linkingFrom.nodeId);
+      if (src) {
+        if (linkingFrom.choiceId) {
+          const ch = src.choices.find(c => c.id === linkingFrom.choiceId);
+          if (ch) ch.targetNodeId = targetNodeId;
+        } else {
+          src.nextNodeId = targetNodeId;
+        }
+      }
+      linkingFrom = null;
+      renderGraph(); renderInspector();
+    }
+
+    function selectNode(nodeId) {
+      selectedNodeId = nodeId;
+      renderGraph(); renderInspector();
+    }
+
+    function addDialogueNode() {
+      const id = 'node_' + Math.random().toString(36).substr(2, 6);
+      const newNode = {
+        id, type: 'normal',
+        x: (-view.x + 380) / view.scale,
+        y: (-view.y + 180) / view.scale,
+        positionMode: 'right', speakerName: 'کاراکتر',
+        characterPath: '', charBgPath: '', sceneBgPath: '',
+        text: 'متن دیالوگ جدید...', nextNodeId: '', choices: []
+      };
+      currentStory.nodes.push(newNode);
+      selectNode(id);
+    }
+
+    function deleteSelectedNode() {
+      const node = currentStory.nodes.find(n => n.id === selectedNodeId);
+      if (!node || node.type === 'start' || node.type === 'end') return;
+      currentStory.nodes = currentStory.nodes.filter(n => n.id !== selectedNodeId);
+      currentStory.nodes.forEach(n => {
+        if (n.nextNodeId === selectedNodeId) n.nextNodeId = '';
+        n.choices.forEach(c => { if (c.targetNodeId === selectedNodeId) c.targetNodeId = ''; });
+      });
+      selectedNodeId = currentStory.nodes[0].id;
+      renderGraph(); renderInspector();
+    }
+
+    // ==========================================
+    // بازرس گره
+    // ==========================================
+    function renderInspector() {
+      const panel = document.getElementById('inspector-panel');
+      const node = currentStory.nodes.find(n => n.id === selectedNodeId);
+      if (!node) return;
+
+      const isFixed = node.type === 'start' || node.type === 'end';
+      const isCenter = node.positionMode === 'center';
+      const maxChars = currentStory.settings.charLimits[node.positionMode] || 150;
+      const currentLen = (node.text || '').length;
+
+      const targetNodesOptions = (selectedTarget) =>
+        `<option value="">-- متصل نشده --</option>` +
+        currentStory.nodes
+          .filter(n => n.id !== node.id && n.type !== 'start')
+          .map(n => `<option value="${n.id}" ${n.id === selectedTarget ? 'selected' : ''}>${escapeHtml(n.type === 'end' ? 'پایان داستان' : (n.speakerName || n.id))}</option>`)
+          .join('');
+
+      // ساخت HTML پیش‌نمایش صحنه ۳ لایه
+      let stageContentHtml = '';
+      if (isCenter) {
+        stageContentHtml = `<div class="stage-center-box">${escapeHtml(node.text || '...')}</div>`;
+      } else {
+        stageContentHtml = `
+          <div class="stage-char-container ${node.positionMode}">
+            ${node.charBgPath ? `<img src="/files/assets/char_bgs/${node.charBgPath}" class="stage-char-bg-img" />` : ''}
+            ${node.characterPath ? `<img src="/files/assets/characters/${node.characterPath}" class="stage-char-img" />` : ''}
+          </div>
+          <div class="stage-dialogue-bar ${node.positionMode === 'left' ? 'left-align' : 'right-align'}">
+            <div style="font-size:10px; font-weight:700; color:var(--gold);">${escapeHtml(node.speakerName || 'گوینده')}</div>
+            <div style="font-size:11px; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(node.text || '...')}</div>
+          </div>
+        `;
+      }
+
+      // تابع کمکی برای ساخت کارت انتخابگر بصری
+      const buildPickerCard = (label, field, category, currentValue, icon) => {
+        const url = currentValue ? `/files/assets/${category}/${currentValue}` : null;
+        const name = currentValue ? currentValue.split('/').pop() : 'انتخاب نشده';
+        return `
+          <div class="form-group">
+            <label>${label}</label>
+            <div class="asset-picker-trigger" onclick="openAssetPicker('${category}', '${field}', '${escapeHtml(currentValue || '')}')">
+              <div class="thumb">
+                ${url ? `<img src="${url}" />` : `<span class="empty-icon">${icon}</span>`}
+              </div>
+              <div class="info">
+                <div class="name">${escapeHtml(name)}</div>
+                <div class="hint">${currentValue ? 'کلیک برای تغییر' : 'کلیک برای انتخاب تصویر'}</div>
+              </div>
+              <span class="edit-icon">✎</span>
+            </div>
+          </div>
+        `;
+      };
+
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:8px;">
+          <strong style="color:var(--gold); font-size:14px;">
+            ${node.type === 'start' ? 'تنظیمات نقطه شروع' : node.type === 'end' ? 'تنظیمات نقطه پایان' : 'تنظیمات صحنه'}
+          </strong>
+          ${!isFixed ? `<button class="btn btn-danger btn-sm" onclick="deleteSelectedNode()">حذف صحنه</button>` : '<span style="font-size:10px; color:var(--text-sub);">گره ثابت</span>'}
+        </div>
+
+        <div class="stage-preview">
+          ${node.sceneBgPath ? `<img src="/files/assets/scene_bgs/${node.sceneBgPath}" class="stage-scene-bg" />` : ''}
+          ${stageContentHtml}
+        </div>
+
+        <div class="row-2">
+          <div class="form-group">
+            <label>جهت نمایش</label>
+            <select class="form-control" onchange="updateNode('positionMode', this.value, true)">
+              <option value="right" ${node.positionMode === 'right' ? 'selected' : ''}>سمت راست</option>
+              <option value="left" ${node.positionMode === 'left' ? 'selected' : ''}>سمت چپ</option>
+              <option value="center" ${node.positionMode === 'center' ? 'selected' : ''}>وسط (بدون کاراکتر)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>نام گوینده</label>
+            <input type="text" class="form-control" value="${escapeHtml(node.speakerName)}"
+                   ${isCenter ? 'disabled placeholder="غیرفعال در حالت وسط"' : ''}
+                   oninput="updateNode('speakerName', this.value, false)" />
+          </div>
+        </div>
+
+        ${buildPickerCard('۱. بک‌گراند صحنه (PNG)', 'sceneBgPath', 'scene_bgs', node.sceneBgPath, '🖼')}
+
+        ${!isCenter ? `
+          <div class="row-2">
+            <div>
+              ${buildPickerCard('۲. کاراکتر (PNG)', 'characterPath', 'characters', node.characterPath, '👤')}
+            </div>
+            <div>
+              ${buildPickerCard('۳. هاله احساسات (PNG)', 'charBgPath', 'char_bgs', node.charBgPath, '✨')}
+            </div>
+          </div>
+        ` : `
+          <div style="background:var(--bg); padding:10px; border-radius:8px; border:1px solid var(--border); font-size:11px; color:var(--text-sub); text-align:center;">
+            در حالت وسط (راوی) کاراکتر و هاله نمایش داده نمی‌شوند
+          </div>
+        `}
+
+        <div class="form-group">
+          <label>
+            <span>متن دیالوگ</span>
+            <span id="inspector-char-count" class="char-counter ${currentLen > maxChars ? 'over' : 'ok'}">
+              ${currentLen} / ${maxChars}
+            </span>
+          </label>
+          <textarea class="form-control" oninput="onDialogueTextInput(this.value)">${escapeHtml(node.text)}</textarea>
+        </div>
+
+        ${node.type !== 'end' ? `
+          <div class="form-group" style="border-top:1px solid var(--border); padding-top:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <label>دکمه‌های انتخاب (اختیاری)</label>
+              <button class="btn btn-primary btn-sm" onclick="addChoiceToNode()">+ افزودن دکمه</button>
+            </div>
+            ${node.choices.length === 0 ? `
+              <div style="background:var(--bg); padding:10px; border-radius:8px; border:1px solid var(--border);">
+                <div style="font-size:11px; color:var(--primary); margin-bottom:6px;">
+                  بدون دکمه: داستان مستقیماً به صحنه بعدی می‌رود
+                </div>
+                <select class="form-control" onchange="updateNode('nextNodeId', this.value, true)">
+                  ${targetNodesOptions(node.nextNodeId)}
+                </select>
+              </div>
+            ` : node.choices.map((ch, i) => `
+              <div class="choice-card">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:11px; font-weight:700; color:var(--gold);">دکمه ${i + 1}</span>
+                  <button class="btn btn-danger btn-sm" onclick="removeChoiceFromNode('${ch.id}')">حذف</button>
+                </div>
+                <input type="text" class="form-control" placeholder="متن روی دکمه..." value="${escapeHtml(ch.text)}"
+                       oninput="updateChoiceField('${ch.id}', 'text', this.value, false)" />
+                <div class="row-2">
+                  <div>
+                    <label style="font-size:10px; color:var(--gold);">الماس (۰ = رایگان)</label>
+                    <input type="number" min="0" class="form-control" value="${ch.diamondCost}"
+                           oninput="updateChoiceField('${ch.id}', 'diamondCost', parseInt(this.value)||0, true)" />
+                  </div>
+                  <div>
+                    <label style="font-size:10px;">صحنه مقصد</label>
+                    <select class="form-control" onchange="updateChoiceField('${ch.id}', 'targetNodeId', this.value, true)">
+                      ${targetNodesOptions(ch.targetNodeId)}
+                    </select>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function updateNode(field, value, rerenderInspector) {
+      const node = currentStory.nodes.find(n => n.id === selectedNodeId);
+      if (!node) return;
+      node[field] = value;
+      renderGraph();
+      if (rerenderInspector) renderInspector();
+    }
+
+    function onDialogueTextInput(val) {
+      const node = currentStory.nodes.find(n => n.id === selectedNodeId);
+      if (!node) return;
+      node.text = val;
+      const maxChars = currentStory.settings.charLimits[node.positionMode] || 150;
+      const counterEl = document.getElementById('inspector-char-count');
+      if (counterEl) {
+        counterEl.textContent = `${val.length} / ${maxChars}`;
+        counterEl.className = `char-counter ${val.length > maxChars ? 'over' : 'ok'}`;
+      }
+      const centerBox = document.querySelector('.stage-center-box');
+      if (centerBox) centerBox.textContent = val || '...';
+      const barText = document.querySelector('.stage-dialogue-bar div:last-child');
+      if (barText) barText.textContent = val || '...';
+      const nodeBox = nodesLayerEl.querySelector(`.node[data-id="${node.id}"] .node-text-box`);
+      if (nodeBox) nodeBox.textContent = val || '...';
+    }
+
+    function addChoiceToNode() {
+      const node = currentStory.nodes.find(n => n.id === selectedNodeId);
+      if (!node) return;
+      if (node.choices.length === 0) node.nextNodeId = '';
+      node.choices.push({ id: 'ch_' + Math.random().toString(36).substr(2, 5), text: 'انتخاب جدید', diamondCost: 0, targetNodeId: '' });
+      renderGraph(); renderInspector();
+    }
+
+    function removeChoiceFromNode(choiceId) {
+      const node = currentStory.nodes.find(n => n.id === selectedNodeId);
+      if (!node) return;
+      node.choices = node.choices.filter(c => c.id !== choiceId);
+      renderGraph(); renderInspector();
+    }
+
+    function updateChoiceField(choiceId, field, value, rerenderGraph) {
+      const node = currentStory.nodes.find(n => n.id === selectedNodeId);
+      const ch = node?.choices.find(c => c.id === choiceId);
+      if (!ch) return;
+      ch[field] = value;
+      if (rerenderGraph) renderGraph();
+    }
+
+    // ==========================================
+    // چیدمان خودکار
+    // ==========================================
+    function autoLayout() {
+      const startNode = currentStory.nodes.find(n => n.type === 'start') || currentStory.nodes[0];
+      const visited = new Set();
+      const levels = {};
+
+      function dfs(id, depth) {
+        if (!id || visited.has(id)) return;
+        visited.add(id);
+        if (!levels[depth]) levels[depth] = [];
+        levels[depth].push(id);
+        const n = currentStory.nodes.find(item => item.id === id);
+        if (!n || n.type === 'end') return;
+        if (n.choices && n.choices.length > 0) {
+          n.choices.forEach(c => dfs(c.targetNodeId, depth + 1));
+        } else if (n.nextNodeId) {
+          dfs(n.nextNodeId, depth + 1);
+        }
+      }
+      dfs(startNode.id, 0);
+
+      currentStory.nodes.forEach(n => {
+        if (!visited.has(n.id)) {
+          const d = n.type === 'end' ? Object.keys(levels).length : 1;
+          if (!levels[d]) levels[d] = [];
+          levels[d].push(n.id);
+        }
+      });
+
+      Object.keys(levels).forEach(dStr => {
+        const d = parseInt(dStr);
+        levels[d].forEach((id, idx) => {
+          const n = currentStory.nodes.find(item => item.id === id);
+          if (n) { n.x = 2500 - (d * 350); n.y = 2200 + (idx * 250); }
+        });
+      });
+      fitGraphToScreen(); renderGraph();
+    }
+
+    // ==========================================
+    // تنظیمات متن
+    // ==========================================
+    function openSettingsModal() {
+      document.getElementById('limit-right').value = currentStory.settings.charLimits.right;
+      document.getElementById('limit-left').value = currentStory.settings.charLimits.left;
+      document.getElementById('limit-center').value = currentStory.settings.charLimits.center;
+      document.getElementById('settings-modal').style.display = 'flex';
+    }
+
+    function saveCharLimits() {
+      currentStory.settings.charLimits = {
+        right: parseInt(document.getElementById('limit-right').value) || 140,
+        left: parseInt(document.getElementById('limit-left').value) || 140,
+        center: parseInt(document.getElementById('limit-center').value) || 260
+      };
+      closeModal('settings-modal');
+      renderInspector();
+    }
+
+    // ==========================================
+    // خروجی / ورودی JSON
+    // ==========================================
+    function buildClientJson() { chapterSnapshot(); return JSON.stringify(currentStory, null, 2); }
+
+    function openExportModal() {
+      document.getElementById('json-modal-title').textContent = 'پشتیبان JSON کل داستان و فصل‌ها';
+      document.getElementById('json-textarea').value = buildClientJson();
+      document.getElementById('json-modal-actions').innerHTML = `
+        <button class="btn btn-primary" onclick="copyJsonText()">کپی JSON</button>
+        <button class="btn btn-gold" onclick="downloadJsonFile()">دانلود فایل .json</button>
+      `;
+      document.getElementById('json-modal').style.display = 'flex';
+    }
+
+    function openImportJsonToNewStory() {
+      document.getElementById('json-modal-title').textContent = 'وارد کردن JSON و ساخت گراف خودکار';
+      document.getElementById('json-textarea').value = '';
+      document.getElementById('json-modal-actions').innerHTML = `
+        <button class="btn btn-gold" onclick="parseAndOpenImportedJson()">تبدیل به گراف</button>
+      `;
+      document.getElementById('json-modal').style.display = 'flex';
+    }
+
+    function parseAndOpenImportedJson() {
+      try {
+        const raw = JSON.parse(document.getElementById('json-textarea').value);
+        if (Array.isArray(raw.chapters) && raw.chapters.length) {
+          if (raw.chapters.some(c => !c || !Array.isArray(c.nodes) || !c.nodes.length)) throw new Error('فصل معتبر نیست.');
+          const defaults = createDefaultStoryObject();
+          const freshId = defaults.meta.id;
+          raw.meta = { ...defaults.meta, ...(raw.meta || {}), id: freshId };
+          for (const chapter of raw.chapters) {
+            chapter.audio = chapter.audio || defaults.audio;
+            chapter.settings = chapter.settings || defaults.settings;
+            chapter.unlockCost = Number.isInteger(chapter.unlockCost) ? chapter.unlockCost : 0;
+          }
+          raw.nodes = raw.chapters[0].nodes; raw.settings = raw.chapters[0].settings; raw.audio = raw.chapters[0].audio;
+          currentStory = raw; closeModal('json-modal'); enterEditor(); return;
+        }
+        if (!Array.isArray(raw.nodes)) throw new Error('آرایه nodes در JSON یافت نشد.');
+
+        const storyObj = createDefaultStoryObject(undefined, raw.meta?.title);
+        storyObj.meta = { ...storyObj.meta, ...(raw.meta || {}), id: storyObj.meta.id };
+        if (raw.settings) storyObj.settings = raw.settings;
+        if (raw.audio) {
+          storyObj.audio = { filename: raw.audio.filename || '', startSec: raw.audio.startSec || 0, endSec: raw.audio.endSec || 15 };
+        }
+        storyObj.nodes = raw.nodes.map((n, idx) => ({
+          id: n.id,
+          type: n.type || 'normal',
+          x: n.x ?? n.position?.x ?? (2450 - idx * 320),
+          y: n.y ?? n.position?.y ?? 2300,
+          positionMode: n.positionMode || 'right',
+          speakerName: n.speakerName || '',
+          characterPath: n.characterPath || n.layers?.character || '',
+          charBgPath: n.charBgPath || n.layers?.characterBackground || '',
+          sceneBgPath: n.sceneBgPath || n.layers?.sceneBackground || '',
+          text: n.text || '',
+          nextNodeId: n.nextNodeId || '',
+          choices: Array.isArray(n.choices) ? n.choices.map(c => ({
+            id: c.id, text: c.text, diamondCost: c.diamondCost || 0,
+            targetNodeId: c.targetNodeId || c.nextNodeId || ''
+          })) : []
+        }));
+        currentStory = storyObj;
+        closeModal('json-modal');
+        enterEditor();
+      } catch (e) {
+        alert('خطا در ساختار JSON: ' + e.message);
+      }
+    }
+
+    function copyJsonText() {
+      const ta = document.getElementById('json-textarea');
+      ta.select();
+      document.execCommand('copy');
+      alert('کپی شد.');
+    }
+
+    function downloadJsonFile() {
+      const blob = new Blob([document.getElementById('json-textarea').value], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `${currentStory.meta.id}.json`; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    init();
+  </script>
+</body>
+</html>

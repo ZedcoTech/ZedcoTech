@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import { View, Text, ScrollView, Image, TouchableOpacity, TextInput, Switch, Alert, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
-import { useNavigation } from '@react-navigation/native';
-import { useTheme, STORIES_MAP, GENRES_MAP } from './constants';
+import { useNavigation, useFocusEffect } from '@react-navigation/native';
+import { api, resolveUrl } from './StoryApi';
+import { useTheme, GENRES_MAP } from './constants';
 import { useUser } from '../context/UserContext';
 import { useAudio } from '../context/AudioContext';
 import { UserAvatar, DiamondIcon, GameButton } from './components';
@@ -18,7 +19,15 @@ export function LibraryScreen() {
   const savedIds = user?.savedStoryIds || [];
   const readingIds = user?.readingStoryIds || [];
   const finishedIds = user?.finishedStoryIds || [];
-  const saved = savedIds.map((id) => STORIES_MAP[id]).filter(Boolean);
+  const [stories, setStories] = useState([]);
+  const [archiveError, setArchiveError] = useState('');
+  useFocusEffect(useCallback(() => {
+    let active=true;
+    api('/api/public/stories').then(items => { if (active) { setStories(items.map(s => ({...s, id:String(s.id), cover:resolveUrl(s.cover)}))); setArchiveError(''); } })
+      .catch(e => {if (active) setArchiveError(e.message);});
+    return () => { active=false; };
+  }, []));
+  const saved = stories.filter(s => savedIds.includes(s.id));
 
   const removeSaved = async (id) => {
     await setUser({ ...user, savedStoryIds: savedIds.filter((x) => x !== id) });
@@ -55,7 +64,7 @@ export function LibraryScreen() {
         </View>
         <Text style={[styles.listSectionTitle, { color: t.text }]}>داستان‌های ذخیره‌شده</Text>
         {saved.map((s) => {
-          const g = GENRES_MAP[s.genreId];
+          const g = GENRES_MAP[s.genreId] || {color:t.accent, name:'داستان'};
           const isFinished = finishedIds.includes(s.id);
           return (
             <View key={s.id} style={[styles.listItem, { backgroundColor: t.surface, borderColor: t.border }]}>
@@ -63,7 +72,7 @@ export function LibraryScreen() {
                 onPress={() => navigation.navigate('StoryDetail', { storyId: s.id })}
                 style={styles.listItemImageWrap}
               >
-                <Image source={{ uri: s.cover }} style={styles.listItemImage} />
+                {s.cover ? <Image source={{ uri: s.cover }} style={styles.listItemImage} /> : <View style={[styles.listItemImage,{backgroundColor:t.surfaceAlt}]} />}
               </TouchableOpacity>
               <View style={styles.listItemContent}>
                 <Text style={[styles.listItemTitle, { color: t.text }]} numberOfLines={1}>{s.title}</Text>
@@ -82,7 +91,8 @@ export function LibraryScreen() {
             </View>
           );
         })}
-        {saved.length === 0 && (
+        {!!archiveError && <Text style={{color:t.gold,textAlign:'center'}}>{archiveError}</Text>}
+        {saved.length === 0 && !archiveError && (
           <View style={{ alignItems: 'center', marginTop: 60 }}>
             <Ionicons name="folder-open-outline" size={48} color={t.borderHighlight} />
             <Text style={{ color: t.textSub, marginTop: 12, fontFamily: 'Vazirmatn' }}>آرشیو شما خالی است.</Text>
@@ -201,11 +211,11 @@ export function SettingsScreen() {
         </View>
         <Text style={[styles.listSectionTitle, { color: t.accent }]}>سیستم</Text>
         <View style={[styles.settingRow, { backgroundColor: t.surface, borderColor: t.border }]}>
-          <Switch value={s.notifications} onValueChange={(v) => update('notifications', v)}
+          <Switch value={false} disabled
             trackColor={{ false: t.bg, true: t.primary }} thumbColor={s.notifications ? t.gold : t.textSub} />
           <View style={{ flex: 1, marginRight: 12, alignItems: 'flex-start' }}>
             <Text style={[styles.settingTitle, { color: t.text }]}>اعلان فصل‌های جدید</Text>
-            <Text style={[styles.settingSubtitle, { color: t.textSub }]}>اطلاع‌رسانی انتشار داستان‌های تازه</Text>
+            <Text style={[styles.settingSubtitle, { color: t.textSub }]}>این قابلیت هنوز فعال نشده است</Text>
           </View>
           <Ionicons name="notifications" size={20} color={t.primary} />
         </View>

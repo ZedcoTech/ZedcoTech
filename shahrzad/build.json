@@ -1,0 +1,49 @@
+{
+  "id": "5d4b924a-d49f-4038-8f36-a5fb49921235",
+  "status": "ERRORED",
+  "platform": "ANDROID",
+  "error": {
+    "errorCode": "EAS_BUILD_UNKNOWN_GRADLE_ERROR",
+    "message": "Gradle build failed with unknown error. See logs for the \"Run gradlew\" phase for more information."
+  },
+  "artifacts": {},
+  "fingerprint": {
+    "id": "01a27054-07fc-7072-abfb-ddaff30d24ac",
+    "hash": "ba81596f2e4ae12ebe8c5c536bedfdd18c466062"
+  },
+  "initiatingActor": {
+    "id": "b5215716-c226-4f7e-8aa7-d69d564a2902",
+    "displayName": "zedcotech"
+  },
+  "logFileUrls": [
+    "https://storage.googleapis.com/eas-workflows-production/logs/6d276e9d-21c3-4051-b69a-9db89070ff68/5d4b924a-d49f-4038-8f36-a5fb49921235/2026-12-13T16%3A54%3A53Z-3ec126a5-e09f-4286-826e-910bcaaf4fed.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=www-production%40exponentjs.iam.gserviceaccount.com%2F20261213%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261213T171226Z&X-Goog-Expires=900&X-Goog-SignedHeaders=host&X-Goog-Signature=0f1f829391d16ff9f04a759ef3ac8ff532a0cc8f3919f341af5bde85b2c22ab33a2d9bc7b99049a6e589c4f07d8bc88cf2f4432b0ccc0c6c65868e680bae154b3f01e21c4dfda299fb13ce4480f2cc1c11249133a2e6ae58d52cf1b5223f01ff1a33c2fcaaaefac20e89c606914a63a9e701422e5d3de9b083fd701a57f50fc7eb3ab16ac14195ebc6ac0a78dd34dc328bd5706b05f836aac3ce507ff13b254447c71dd8bc5208932cb54e6d7c3b4a3013504a8117e47e07790277fa6737b49939b009c134d63938975dd7919823258beeee5fd68af569953cfdcee0de999002e9633005e5a14f16075e1964ae33214e027a868c38e4ca077cd50593b1159cc9"
+  ],
+  "app": {
+    "id": "6d276e9d-21c3-4051-b69a-9db89070ff68",
+    "name": "shahrzad-story",
+    "slug": "shahrzad-story",
+    "ownerAccount": {
+      "id": "8f7ea0ea-f961-436c-8e76-d445d112d110",
+      "name": "zedcotechs-team"
+    }
+  },
+  "distribution": "INTERNAL",
+  "buildProfile": "preview",
+  "appIdentifier": "com.anonymous.shahrzadstory",
+  "sdkVersion": "58.0.0",
+  "appVersion": "1.0.0",
+  "appBuildVersion": "1",
+  "gitCommitHash": "39a21341fa9a8150a57d0fc07b82b79b5510182b",
+  "gitCommitMessage": ".",
+  "priority": "NORMAL",
+  "createdAt": "2026-12-13T16:54:44.920Z",
+  "updatedAt": "2026-12-13T17:07:04.629Z",
+  "completedAt": "2026-12-13T17:07:04.402Z",
+  "expirationDate": "2026-12-27T16:54:44.979Z",
+  "isForIosSimulator": false,
+  "metrics": {
+    "buildWaitTime": 4204,
+    "buildQueueTime": 8510,
+    "buildDuration": 726768
+  }
+}

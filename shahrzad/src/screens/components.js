@@ -108,12 +108,18 @@ export function GameButton({ title, icon, onPress, variant = 'primary', disabled
 // ---------- StoryCard ----------
 export function StoryCard({ story, genre, onPress, customStyle }) {
   const t = useTheme();
+  genre = genre || { name: 'داستان', color: t.accent };
   return (
     <TouchableOpacity style={[styles.card, { backgroundColor: t.surface, borderColor: t.borderHighlight }, customStyle]}
       activeOpacity={0.85} onPress={onPress}>
-      <Image source={{ uri: story.cover }} style={styles.cardImage} />
+      {story.cover ? <Image source={{ uri: story.cover }} style={styles.cardImage} /> : <View style={[styles.cardImage,{backgroundColor:t.surfaceAlt}]} />}
       <LinearGradient colors={['transparent', 'rgba(11,13,18,0.45)', 'rgba(11,13,18,0.92)', '#0B0D12']}
         locations={[0, 0.42, 0.72, 1]} style={styles.cardGradient} />
+      <LinearGradient
+        colors={['transparent', 'rgba(0,0,0,0.55)', 'rgba(0,0,0,0.85)']}
+        locations={[0, 0.7, 1]}
+        style={styles.cardBottomGradient}
+      />
       <View style={[styles.cardGenreTag, { backgroundColor: '#0B0D12D9', borderColor: genre.color }]}>
         <Text style={[styles.cardGenreText, { color: genre.color }]}>{genre.name}</Text>
       </View>
@@ -207,6 +213,13 @@ const styles = StyleSheet.create({
   cardGradient: { ...StyleSheet.absoluteFillObject },
   cardGenreTag: { position: 'absolute', top: 8, right: 8, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 4, borderWidth: 1 },
   cardGenreText: { fontSize: 10, fontFamily: 'Vazirmatn-Bold' },
+  cardBottomGradient: {
+  position: 'absolute',
+  left: 0,
+  right: 0,
+  bottom: 0,
+  height: '50%',
+},
   cardChapterTag: { position: 'absolute', top: 8, left: 8, backgroundColor: 'rgba(11,13,18,0.88)', paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4 },
   cardChapterTagText: { color: '#D0D6E0', fontSize: 9, fontFamily: 'Vazirmatn' },
   cardContent: { position: 'absolute', bottom: 10, right: 10, left: 10, alignItems: 'flex-start' },

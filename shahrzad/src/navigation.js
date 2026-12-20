@@ -12,13 +12,12 @@ import {
   HomeScreen,
   StoryListScreen,
   StoryDetailScreen,
-  StoryReaderScreen,
   LibraryScreen,
   ProfileScreen,
   SettingsScreen,
 } from './screens';
 
-import IntroDialogue from '../IntroDialogue';
+import IntroDialogue from './screens/IntroDialogue';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -104,11 +103,6 @@ export default function Root() {
               <Stack.Screen name="MainTabs" component={MainTabs} />
               <Stack.Screen name="StoryList" component={StoryListScreen} />
               <Stack.Screen name="StoryDetail" component={StoryDetailScreen} />
-              <Stack.Screen
-                name="StoryReader"
-                component={StoryReaderScreen}
-                options={{ presentation: 'fullScreenModal', animation: 'fade' }}
-              />
             </Stack.Navigator>
           </NavigationContainer>
         </View>

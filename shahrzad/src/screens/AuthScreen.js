@@ -4,9 +4,13 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as Crypto from 'expo-crypto';
 import { useTheme } from './constants';
 import { useUser } from '../context/UserContext';
 import { GameButton, DiamondIcon } from './components';
+
+const hashPassword = (salt, password) => Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, `${salt}:${password}`);
+const newSalt = () => Array.from(Crypto.getRandomBytes(16)).map(b => b.toString(16).padStart(2, '0')).join('');
 
 export default function AuthScreen({ onAuthSuccess }) {
   const { setUser } = useUser();
@@ -30,11 +34,20 @@ export default function AuthScreen({ onAuthSuccess }) {
       const existing = await AsyncStorage.getItem(key);
       if (existing) {
         const account = JSON.parse(existing);
-        if (account.password !== p) { setBusy(false); return Alert.alert('خطا', 'رمز عبور اشتباه است.'); }
+        const valid = account.passwordHash && account.passwordSalt
+          ? account.passwordHash === await hashPassword(account.passwordSalt, p)
+          : account.password === p;
+        if (!valid) { setBusy(false); return Alert.alert('خطا', 'رمز عبور اشتباه است.'); }
+        if (!account.passwordHash) {
+          account.passwordSalt = newSalt(); account.passwordHash = await hashPassword(account.passwordSalt, p);
+          delete account.password;
+          await AsyncStorage.setItem(key, JSON.stringify(account));
+        }
         await setUser(account);
       } else {
+        const salt = newSalt();
         const account = {
-          username: u, password: p, displayName: u, avatarUri: null,
+          username: u, passwordSalt: salt, passwordHash: await hashPassword(salt, p), displayName: u, avatarUri: null,
           diamonds: 50, joinedAt: Date.now(),
           savedStoryIds: [], readingStoryIds: [], finishedStoryIds: [],
           settings: { notifications: true, darkMode: false, music: true },

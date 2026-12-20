@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { readWallet } from './DiamondWallet';
 
 const UserContext = createContext(null);
 export const useUser = () => useContext(UserContext);
@@ -12,13 +13,19 @@ export function UserProvider({ children }) {
     (async () => {
       try {
         const raw = await AsyncStorage.getItem('@shahrzad_user');
-        if (raw) setUser(JSON.parse(raw));
+        if (raw) {
+          const u = JSON.parse(raw);
+          const wallet = await readWallet(u);
+          setUser({ ...u, diamonds: wallet.balance });
+        }
       } catch {}
       setLoading(false);
     })();
   }, []);
 
   const saveUser = async (u) => {
+    const wallet = await readWallet(u);
+    u = { ...u, diamonds: wallet.balance };
     setUser(u);
     try {
       await AsyncStorage.setItem('@shahrzad_user', JSON.stringify(u));
